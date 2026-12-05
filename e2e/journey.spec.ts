@@ -18,23 +18,25 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("core journey: Glovo home → onboarding → split → paid tonight → pots → declaration → 80k Guard", async ({ page }) => {
-  // 1. Glovo home with the Khlass banner and the disclaimer
+  // 1. Glovo home with the Connect banner and the disclaimer
   await page.goto("./");
   await expect(page.getByTestId("disclaimer")).toHaveText("Concept prototype — not affiliated with Glovo");
   expect(await value(page, "glovo-earnings")).toBe(31200);
   await page.getByTestId("banner-cta").click();
 
-  // 2. Onboarding: CNIE, selfie, OTP, account ready, consent
+  // 2. Onboarding: CNIE, selfie, contract, OTP (signs it), consent, card ready
   await page.getByTestId("welcome-cta").click();
   await page.getByTestId("capture-id").click();
   await page.getByTestId("next").click();
   await page.getByTestId("capture-selfie").click();
   await page.getByTestId("next").click();
+  await page.getByTestId("contract-accept").click();
   await page.getByTestId("otp-autofill").click();
+  await page.getByTestId("consent-accept").click();
   await expect(page.getByTestId("account-ready")).toBeVisible();
+  await expect(page.getByTestId("connect-card")).toBeVisible();
   await expect(page.getByTestId("rib")).toContainText("230");
   await page.getByTestId("next").click();
-  await page.getByTestId("consent-accept").click();
 
   // 3. Split: tax + CNSS automatic, savings 10% by default
   await expect(page.getByTestId("savings-pct")).toContainText("10");
@@ -80,7 +82,7 @@ test("core journey: Glovo home → onboarding → split → paid tonight → pot
   await expect(page.getByTestId("declaration-paid")).toBeVisible();
 
   // 7. 80k Guard: projected crossing date and the reserve set aside
-  await page.getByText("رجع لـ Khlass").click();
+  await page.getByText("رجع لـ Connect").click();
   await page.getByTestId("guard-teaser").click();
   await expect(page.getByTestId("crossing-date")).toHaveText("1 دجنبر 2027");
   await expect(page.getByTestId("guard-reserve")).toBeVisible();

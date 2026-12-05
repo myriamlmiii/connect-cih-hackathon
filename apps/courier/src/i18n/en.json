@@ -7,12 +7,14 @@
     "language": "Language",
     "loading": "Loading",
     "retry": "Try again",
-    "conceptBanner": "Hackathon concept prototype — not a CIH Bank, Lana Cash, Sofac or Glovo product. Simulated data: nothing is sent anywhere."
+    "conceptBanner": "Hackathon concept prototype — not a CIH Bank, Lana Cash, Sofac or Glovo product. Simulated data: nothing is sent anywhere.",
+    "poweredBy": "powered by CIH Bank & Lana Cash",
+    "poweredByLead": "powered by"
   },
   "errors": {
     "title": "That didn't go through",
     "generic": "That action didn't go through. Try again.",
-    "offlineTitle": "Khlass server unreachable",
+    "offlineTitle": "Connect server unreachable",
     "offlineBody": "Start the API with \"npm run dev\", then try again."
   },
   "glovo": {
@@ -31,19 +33,19 @@
     "week": "This week's earnings"
   },
   "banner": {
-    "eyebrow": "Khlass with CIH Bank",
-    "title": "Get paid today with Khlass",
+    "eyebrow": "Connect with CIH Bank",
+    "title": "Get paid today with Connect",
     "body": "Receive your ",
     "bodyEnd": " tonight, free, already sorted.",
     "barLabel": "Example split: tax, CNSS, savings, spending",
-    "cta": "Discover Khlass",
-    "enrolledTitle": "Khlass is on",
+    "cta": "Discover Connect",
+    "enrolledTitle": "Connect is on",
     "enrolledBody": "Your earnings reach your CIH account the same evening.",
     "lastPayout": "Last payout sent on {date}"
   },
   "welcome": {
     "title": "Your pay, the same evening.",
-    "lead": "A CIH Bank account inside your Glovo app. You do the work, Khlass handles the rest.",
+    "lead": "A Connect card inside your Glovo app, powered by CIH Bank & Lana Cash. You do the work, Connect handles the rest.",
     "p1Title": "Paid tonight, for free",
     "p1Body": "As soon as Glovo confirms your shift, CIH pays you. No fees.",
     "p2Title": "Already sorted for you",
@@ -51,8 +53,8 @@
     "p3Title": "Declaration ready, credit within reach",
     "p3Body": "Your quarterly declaration is prepared. Your payouts build your credit file.",
     "group": "CIH group",
-    "cta": "Open my CIH account",
-    "fine": "2 minutes, no branch visit. Khlass takes nothing from your earnings."
+    "cta": "Get my Connect card",
+    "fine": "2 minutes, no branch visit. Connect takes nothing from your earnings."
   },
   "onboarding": {
     "progress": "Step {step} of {total}",
@@ -61,7 +63,8 @@
       "id": "ID card",
       "selfie": "Selfie",
       "otp": "SMS code",
-      "consent": "Consent"
+      "consent": "Consent",
+      "contract": "Contract"
     },
     "id": {
       "title": "Take a photo of your CNIE",
@@ -79,15 +82,16 @@
       "done": "Face matched with your CNIE"
     },
     "otp": {
-      "title": "Enter the code we sent by SMS",
+      "title": "Enter your code to sign",
       "body": "Sent to {phone}.",
       "digit": "Digit {n}",
       "autofill": "Fill in the code (demo)",
-      "opening": "Opening your CIH account…"
+      "opening": "Opening your Connect card…",
+      "sign": "Your code is your signature."
     },
     "ready": {
-      "title": "Your CIH account is ready",
-      "body": "A real CIH Bank account, opened from your Glovo app.",
+      "title": "Your Connect card is ready",
+      "body": "Powered by Lana Cash. Opened from your Glovo app.",
       "active": "Active",
       "accountName": "Account holder"
     },
@@ -103,6 +107,16 @@
       "legal": "In line with law 09-08 (CNDP). You can withdraw consent at any time; your account and history stay yours.",
       "accept": "I agree",
       "later": "Not now"
+    },
+    "contract": {
+      "title": "Your contract, in short",
+      "body": "Read it once. Your SMS code is your signature.",
+      "free": "Account and card: free",
+      "fees": "Optional services (insurance, instant pay mid-shift) show their price before you accept",
+      "limits": "Card limits are shown in the app, and you can change them",
+      "read": "Read the full contract",
+      "cta": "I agree, send my code",
+      "legal": "Electronic signature (law 43-20). Contract with Lana Cash and CIH Bank, through your Connect app."
     }
   },
   "split": {
@@ -120,7 +134,7 @@
   },
   "lock": {
     "title": "Your balances are protected",
-    "body": "Glovo never sees your money. Unlock Khlass to show it.",
+    "body": "Glovo never sees your money. Unlock Connect to show it.",
     "biometric": "Unlock with Face ID",
     "usePin": "Use my code",
     "useBiometric": "Use Face ID",
@@ -195,7 +209,7 @@
     "advanced": "Paid by CIH",
     "fee": "Fees",
     "reference": "Reference",
-    "done": "Back to Khlass"
+    "done": "Back to Connect"
   },
   "declaration": {
     "title": "Declaration",
@@ -217,13 +231,13 @@
     "confirm": "I confirm my declaration",
     "payOnPortal": "Pay on the official portal",
     "portalMock": "Official portal (simulation)",
-    "card": "CIH Khlass card",
+    "card": "Connect card",
     "pay": "Pay {amount}",
     "paidTitle": "Declaration paid",
     "paidBody": "Paid on {date} with your CIH card. Your receipt is saved.",
     "noneTitle": "No declaration due",
     "noneBody": "Your next declaration will be ready at quarter end, with the tax already set aside.",
-    "fine": "Khlass prepares your auto-entrepreneur declaration; you confirm it and pay on the official portal (Barid Al-Maghrib) with your CIH card."
+    "fine": "Connect prepares your auto-entrepreneur declaration; you confirm it and pay on the official portal (Barid Al-Maghrib) with your CIH card."
   },
   "guard": {
     "title": "The MAD 80,000 threshold",
@@ -233,18 +247,18 @@
     "projectedCrossing": "You should pass MAD 80,000 on",
     "explain": "Above MAD 80,000 with one client, {client} will withhold {rate} at source on the excess, instead of the usual {base}, and pay it to the tax office for you. Your payouts will be lower by that amount.",
     "reserveTitle": "Your reserve to keep income steady",
-    "reserveBody": "After {date}, your payouts will be lower. Khlass sets {amount} aside before then, a little from each payout.",
+    "reserveBody": "After {date}, your payouts will be lower. Connect sets {amount} aside before then, a little from each payout.",
     "reserved": "{amount} already set aside",
-    "learningTitle": "Khlass is learning your rhythm",
+    "learningTitle": "Connect is learning your rhythm",
     "learningBody": "{days} more days of shifts and we can project your year.",
     "safeTitle": "You will stay under MAD 80,000 with this client this year.",
     "crossedTitle": "Threshold passed",
     "crossedBody": "{client} now withholds {rate} at source on the excess. Your reserve offsets the lower payouts.",
-    "teaserWillCross": "Threshold expected on {date}. Khlass prepares for the withholding in advance.",
-    "teaserLearning": "Khlass is learning your rhythm to project your year.",
+    "teaserWillCross": "Threshold expected on {date}. Connect prepares for the withholding in advance.",
+    "teaserLearning": "Connect is learning your rhythm to project your year.",
     "teaserSafe": "You will stay under the threshold this year.",
     "teaserCrossed": "Threshold passed: your reserve takes over.",
-    "fine": "The threshold and rate are settings: the 2027 finance bill may change them. Khlass helps you stay compliant and plan ahead."
+    "fine": "The threshold and rate are settings: the 2027 finance bill may change them. Connect helps you stay compliant and plan ahead."
   },
   "presenter": {
     "title": "Presenter",
@@ -255,7 +269,7 @@
       "invited": "Not enrolled yet",
       "identity_checked": "Identity checked",
       "account_open": "Account open",
-      "consented": "Khlass active"
+      "consented": "Connect active"
     },
     "nextShift": "Next shift",
     "nextShiftNote": "Glovo confirms a new shift with no cash",
@@ -275,7 +289,7 @@
   },
   "passport": {
     "title": "Income passport",
-    "scoreLabel": "Your Khlass score",
+    "scoreLabel": "Your Connect score",
     "band": "Band {band}",
     "basis": "Based on {weeks} weeks of payouts verified by CIH.",
     "why": "Why this score",
@@ -325,7 +339,7 @@
   "cih": {
     "concept": "Concept view",
     "hello": "Hello Youssef",
-    "account": "Khlass account",
+    "account": "Connect account",
     "same": "The same CIH account as in Glovo, with the same balance.",
     "transactions": "Latest transactions",
     "tx": {
@@ -337,7 +351,7 @@
     }
   },
   "console": {
-    "title": "Khlass risk console",
+    "title": "Connect risk console",
     "pilot": "{platform} pilot, Casablanca",
     "backToPhone": "Back to the phone",
     "kpi": {
@@ -366,7 +380,7 @@
     "synthetic": "Fictional couriers, synthetic data. Youssef's row follows the live demo.",
     "scoreOf": "{name}'s score",
     "decision": "Sofac and CIH set the limits and make every decision.",
-    "noYoussef": "Youssef hasn't turned on Khlass yet.",
+    "noYoussef": "Youssef hasn't turned on Connect yet.",
     "ewTitle": "Early warning",
     "ewBody": "{name}: income down 44% over 3 weeks compared with the 8 before.",
     "ewChart": "Weekly income over the last 11 weeks",
@@ -387,5 +401,45 @@
     "repayment": "Payout with repayment",
     "console": "CIH risk console",
     "cih-mobile": "CIH Mobile"
+  },
+  "stage": {
+    "captions": {
+      "b1": "Every evening: did I get paid?",
+      "b2": "Same courier. Same work.",
+      "b3": "Two minutes. Inside Glovo. No branch.",
+      "b4": "Paid tonight. Free.",
+      "b5": "Sorted before he spends it.",
+      "b6": "Glovo keeps its cash. We pay the rest.",
+      "b7": "Three months of verified income.",
+      "b8": "Bankable in 3 months, not 24.",
+      "b9": "CIH holds the money. Glovo repays weekly.",
+      "b10": "Same plugin. Any platform. His account stays."
+    },
+    "today": "Today",
+    "withConnect": "With Connect",
+    "todayItems": {
+      "wait": "7 days wait",
+      "cash": "Cash only",
+      "loan": "Loan refused"
+    },
+    "connectItems": {
+      "paid": "Paid tonight",
+      "sorted": "Tax sorted",
+      "credit": "Credit in 3 months"
+    },
+    "endShift": "End shift",
+    "nodes": {
+      "glovo": "Glovo",
+      "connect": "Connect",
+      "cih": "CIH treasury",
+      "lana": "Lana Cash wallet"
+    },
+    "hint": "→ next · ← back · 1–0 jump · R reset · F fullscreen · M mute"
+  },
+  "phoneStory": {
+    "notifApp": "Connect",
+    "notifBody": "{amount} available now",
+    "jarsTitle": "Sorted before you spend it",
+    "lockDate": "Monday 4 January"
   }
 }

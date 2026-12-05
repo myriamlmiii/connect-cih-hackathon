@@ -9,7 +9,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-cih text-white hover:bg-cih-deep shadow-[0_6px_16px_-8px_rgb(233_80_13/0.8)]",
+        primary: "bg-money text-ink hover:brightness-95 shadow-[0_6px_16px_-8px_rgb(245_165_36/0.9)]",
         secondary: "bg-card text-ink border border-line hover:bg-paper",
         ghost: "text-ink-soft hover:bg-paper",
         glovo: "bg-glovo text-ink hover:brightness-95",

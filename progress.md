@@ -39,3 +39,9 @@ Synthetic data generator, income score (GradientBoosting + SHAP reasons), passpo
 - `scripts-package.mjs`: fixed Windows path separators (the offline package kept `./_next` references on Windows).
 - e2e expectations updated to Darija (date "1 دجنبر 2027", amounts "3.000,00"); not re-run yet (needs `npx playwright install chromium`).
 - Glovo logo added: `apps/courier/public/brand/glovo.svg` (teal wordmark, Wikimedia Commons File:Glovo_teal_logo.svg); wired in `partner.ts`.
+
+## 5 Dec 2026 — Connect rebrand + Story Mode (branch `story-mode`)
+Product renamed **Connect** (read Khlass = Connect in code; user-facing text says Connect, internal names unchanged).
+- **Phase 1 ✅** Brand: logo assets (`scripts/make-brand.py`), teal/orange palette in `globals.css`, title/favicon, Connect tab, card, "powered by CIH Bank & Lana Cash". v3 onboarding: id → selfie → **contract** → OTP (signs it) → consent → "Your Connect card is ready — powered by Lana Cash". `/story` route: 16:9 stage, keys (→ Space ← 1–0 R M F), beats 1–6 with phone, money ribbon and clock. Evidence: `docs/story-shots/`, `node scripts/story-shots.mjs`.
+- Story beats 7–10, sound, `A` API drawer, `P` notes, `?autoplay=1`: Phase 2.
+- Dev notes: repo lives at a short path (Windows path limits); `npm install` needed `--userconfig` pointing at an empty npmrc on a machine whose user npmrc sets `allow-scripts`. `node scripts/serve-out.mjs` serves the static export with clean URLs (`/story`).

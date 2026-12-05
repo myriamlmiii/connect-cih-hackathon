@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Delete, ScanFace, ShieldCheck } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
-import { DEMO_COURIER, bank } from "@/config/partner";
+import { DEMO_COURIER, connect } from "@/config/partner";
 import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useSession } from "@/lib/session";
@@ -53,7 +53,7 @@ function LockScreen() {
   return (
     <div className="flex flex-col items-center px-6 pb-10 pt-10 text-center" data-testid="lock-screen">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={bank.mark} alt="" className="h-14 w-auto" />
+      <img src={connect.mark} alt="" className="h-14 w-auto" />
       <h2 className="mt-5 text-[22px] font-semibold">{t("lock.title")}</h2>
       <p className="mt-2 max-w-[18rem] text-[15px] text-ink-soft">{t("lock.body")}</p>
 

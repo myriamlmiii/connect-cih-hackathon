@@ -4,11 +4,11 @@ import { ChevronLeft } from "lucide-react";
 import { useRouter } from "@/lib/nav";
 import type { ReactNode } from "react";
 
-import { bank } from "@/config/partner";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 import { GlovoShell } from "./glovo-shell";
+import { PoweredBy } from "./powered-by";
 
 export function KhlassScreen({
   title,
@@ -37,11 +37,7 @@ export function KhlassScreen({
           <span className="w-2" />
         )}
         <h1 className="text-[17px] font-semibold">{title}</h1>
-        <span className="ms-auto flex items-center gap-1.5 text-[11px] text-ink-faint">
-          {t("common.by")}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={bank.logo} alt={bank.name} className="h-3.5 w-auto" />
-        </span>
+        <PoweredBy className="ms-auto" compact />
       </div>
       <div className={cn("px-4 pb-8 pt-4", className)}>{children}</div>
     </GlovoShell>

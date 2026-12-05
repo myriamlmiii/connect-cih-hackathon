@@ -42,7 +42,7 @@ export default function IdStep() {
           </div>
         )}
         {state === "scanning" && (
-          <motion.div className="absolute inset-x-0 h-0.5 bg-cih shadow-[0_0_12px_2px_rgb(233_80_13/0.6)]"
+          <motion.div className="absolute inset-x-0 h-0.5 bg-cih shadow-[0_0_12px_2px_rgb(26_127_160/0.6)]"
             initial={{ top: "8%" }} animate={{ top: ["8%", "92%", "8%"] }} transition={{ duration: 1.3, ease: "easeInOut" }} />
         )}
         {state === "done" && (

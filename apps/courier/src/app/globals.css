@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 /*
- * Khlass design tokens.
+ * Connect design tokens (palette taken from the Connect logo).
  * Principle: money that is yours is in colour, money that belongs to obligations is tagged and named.
- * One accent inside Khlass: CIH orange. Glovo colours appear only in the Glovo shell.
+ * Teal/petrol = primary; orange = money arriving and key actions only. Glovo colours appear only in the Glovo shell.
  */
 @theme {
   --font-sans: "Rubik Variable", "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -12,14 +12,17 @@
   --color-ink-soft: #545b66;
   --color-ink-faint: #8a929c;
   --color-line: #e4e8ed;
-  --color-paper: #f4f6f8;
+  --color-paper: #f6f5f0; /* off-white from the logo */
   --color-card: #ffffff;
-  --color-stage: #dfe4ea;
+  --color-stage: #ece9e0;
 
-  --color-cih: #e9500d; /* CIH orange, sampled from the logo */
-  --color-cih-deep: #b83c05;
-  --color-cih-wash: #fdeee6;
+  --color-cih: #1a7fa0; /* Connect teal (primary) */
+  --color-cih-deep: #0e5f7a; /* petrol, text on light */
+  --color-cih-wash: #e4f1f5;
   --color-cih-blue: #00a1e5;
+  --color-money: #f5a524; /* Connect orange: money arriving, key actions */
+  --color-money-deep: #b86f00;
+  --color-money-wash: #fef3dc;
 
   --color-glovo: #ffc244;
   --color-glovo-green: #00a082;
@@ -28,7 +31,7 @@
   --color-pot-tax: #6b5fd3;
   --color-pot-cnss: #2fa37b;
   --color-pot-savings: #0a9bdd;
-  --color-pot-spend: #e9500d;
+  --color-pot-spend: #e08a00;
 
   --color-good: #12805c;
   --color-good-wash: #e6f4ee;

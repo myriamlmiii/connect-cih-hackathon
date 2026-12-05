@@ -1,5 +1,5 @@
 "use client";
-/** Step 4 — explicit consent (law 09-08, CNDP) before Glovo shares any earnings with CIH. */
+/** Step 5 — explicit consent (law 09-08, CNDP) before Glovo shares any earnings with CIH. */
 import { Check, EyeOff, Send } from "lucide-react";
 import { Link } from "@/lib/nav";
 import { useRouter } from "@/lib/nav";
@@ -21,7 +21,7 @@ export default function Consent() {
     setBusy(true);
     try {
       await api.consent(DEMO_COURIER);
-      router.push("/khlass/split");
+      router.push("/khlass/onboarding/ready");
     } catch {
       setError(true);
       setBusy(false);

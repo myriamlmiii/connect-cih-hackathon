@@ -20,4 +20,11 @@ export const bank = {
   sofac: "./brand/sofac.png",
 } as const;
 
+export const connect = {
+  name: "Connect",
+  logo: "./brand/connect-logo.png",
+  mark: "./brand/connect-mark.png",
+  icon: "./brand/connect-icon.png",
+} as const;
+
 export const DEMO_COURIER = "youssef";

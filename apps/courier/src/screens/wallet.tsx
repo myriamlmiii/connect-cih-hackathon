@@ -38,7 +38,7 @@ export default function KhlassHome() {
   }, [profile.data, router]);
 
   return (
-    <KhlassScreen title="Khlass">
+    <KhlassScreen title="Connect">
       <LockGate>
         {profile.data?.status === "consented" && profile.data.split_configured ? <WalletView /> : <Loading label={t("common.loading")} />}
       </LockGate>

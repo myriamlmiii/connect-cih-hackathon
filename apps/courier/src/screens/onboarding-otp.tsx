@@ -1,5 +1,5 @@
 "use client";
-/** Step 3 — phone OTP. Verifying it opens the CIH customer + account (POST /customers, POST /accounts). */
+/** Step 4 — phone OTP: the code signs the contract. Verifying it opens the CIH customer + account (POST /customers, POST /accounts). */
 import { useRouter } from "@/lib/nav";
 import { useEffect, useRef, useState } from "react";
 
@@ -26,7 +26,7 @@ export default function OtpStep() {
     setState("verifying");
     try {
       await api.otp(DEMO_COURIER, code);
-      router.push("/khlass/onboarding/ready");
+      router.push("/khlass/onboarding/consent");
     } catch (e) {
       setState("error");
       setError(e instanceof ApiError ? e.message : t("errors.generic"));
@@ -59,6 +59,7 @@ export default function OtpStep() {
     >
       <h1 className="text-[24px] font-semibold leading-tight">{t("onboarding.otp.title")}</h1>
       <p className="mt-2 text-[15px] text-ink-soft">{t("onboarding.otp.body", { phone: "+212 6•• •• 45 21" })}</p>
+      <p className="mt-1 text-[15px] font-medium text-cih-deep">{t("onboarding.otp.sign")}</p>
       <div className="mt-8 flex justify-between gap-2" dir="ltr">
         {digits.map((d, i) => (
           <input

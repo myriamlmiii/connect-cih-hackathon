@@ -4,7 +4,7 @@ import { Home, Package, UserRound } from "lucide-react";
 import { Link } from "@/lib/nav";
 import { useState, type ReactNode } from "react";
 
-import { bank, partner } from "@/config/partner";
+import { connect, partner } from "@/config/partner";
 import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
@@ -42,10 +42,10 @@ export function GlovoShell({ children, nav = true, tab = "home" }: { children: R
           <NavItem
             href="/khlass"
             active={tab === "khlass"}
-            label="Khlass"
+            label="Connect"
             testId="tab-khlass"
             // eslint-disable-next-line @next/next/no-img-element
-            icon={<img src={bank.mark} alt="" className="h-[22px] w-auto" />}
+            icon={<img src={connect.mark} alt="" className="h-[22px] w-auto" />}
           />
           <NavItem label={t("glovo.tabs.profile")} icon={<UserRound size={22} />} />
         </nav>

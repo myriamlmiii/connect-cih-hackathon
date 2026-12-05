@@ -5,9 +5,11 @@ const W = 390;
 const H = 844;
 
 /** A phone-sized viewport scaled to fit the projector without reflowing the UI. */
-export function PhoneFrame({ children, reserveWidth = 0 }: { children: ReactNode; reserveWidth?: number }) {
-  const [scale, setScale] = useState(1);
+export function PhoneFrame({ children, reserveWidth = 0, fixedScale }: { children: ReactNode; reserveWidth?: number; fixedScale?: number }) {
+  const [autoScale, setScale] = useState(1);
+  const scale = fixedScale ?? autoScale;
   useEffect(() => {
+    if (fixedScale) return;
     const fit = () => {
       const s = Math.min(1.15, (window.innerHeight - 64) / (H + 24), (window.innerWidth - reserveWidth - 32) / (W + 24));
       setScale(Math.max(0.5, s));
@@ -15,7 +17,7 @@ export function PhoneFrame({ children, reserveWidth = 0 }: { children: ReactNode
     fit();
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
-  }, [reserveWidth]);
+  }, [reserveWidth, fixedScale]);
 
   return (
     <div style={{ width: (W + 24) * scale, height: (H + 24) * scale }} className="relative shrink-0">

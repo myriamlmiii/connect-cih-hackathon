@@ -7,7 +7,7 @@ import { useEffect } from "react";
 
 import { GlovoShell } from "@/components/glovo-shell";
 import { Button } from "@/components/ui/button";
-import { DEMO_COURIER, bank } from "@/config/partner";
+import { DEMO_COURIER, bank, connect } from "@/config/partner";
 import { api } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 
@@ -30,7 +30,7 @@ export default function Welcome() {
     <GlovoShell nav={false}>
       <div className="flex min-h-full flex-col px-5 pb-8 pt-8">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={bank.mark} alt="" className="h-12 w-auto self-start" />
+        <img src={connect.mark} alt="Connect" className="h-12 w-auto self-start" />
         <h1 className="mt-6 text-[32px] font-semibold leading-[1.08] tracking-tight">{t("welcome.title")}</h1>
         <p className="mt-3 text-[16px] leading-snug text-ink-soft">{t("welcome.lead")}</p>
         <ul className="mt-7 space-y-5">

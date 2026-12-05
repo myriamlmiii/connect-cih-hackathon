@@ -9,6 +9,7 @@ import DeclarationScreen from "@/screens/declaration";
 import GlovoHome from "@/screens/glovo-home";
 import GuardScreen from "@/screens/guard";
 import OnboardingConsent from "@/screens/onboarding-consent";
+import OnboardingContract from "@/screens/onboarding-contract";
 import OnboardingId from "@/screens/onboarding-id";
 import OnboardingOtp from "@/screens/onboarding-otp";
 import OnboardingReady from "@/screens/onboarding-ready";
@@ -25,6 +26,7 @@ export const ROUTES: Record<string, ComponentType> = {
   "/khlass/welcome": WelcomeScreen,
   "/khlass/onboarding/id": OnboardingId,
   "/khlass/onboarding/selfie": OnboardingSelfie,
+  "/khlass/onboarding/contract": OnboardingContract,
   "/khlass/onboarding/otp": OnboardingOtp,
   "/khlass/onboarding/ready": OnboardingReady,
   "/khlass/onboarding/consent": OnboardingConsent,

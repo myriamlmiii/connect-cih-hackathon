@@ -33,6 +33,13 @@ function lookup(dict: Dict, key: string): string | undefined {
   return typeof node === "string" ? node : undefined;
 }
 
+/** Translate outside the phone's locale (the story stage captions are English, independent of the phone language). */
+export function translate(locale: Locale, key: string, vars?: Record<string, string | number>): string {
+  const raw = lookup(DICTS[locale], key) ?? lookup(DICTS.en, key) ?? key;
+  if (!vars) return raw;
+  return raw.replace(/\{(\w+)\}/g, (_, name: string) => (name in vars ? String(vars[name]) : `{${name}}`));
+}
+
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("ary");
 

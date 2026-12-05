@@ -132,7 +132,7 @@ const pots = () => {
 const allocated = (pot: LedgerRec["pot"], y?: number) =>
   sum(S.ledger.filter((l) => l.pot === pot && l.kind === "allocation" && (y === undefined || year(l.date) === y)).map((l) => l.amount));
 const balance = () => sum(S.bank.map((t) => t.amount));
-const requireConsent = () => { if (S.courier.status !== "consented") fail("NO_CONSENT", "Khlass is not active for this courier"); };
+const requireConsent = () => { if (S.courier.status !== "consented") fail("NO_CONSENT", "Connect is not active for this courier"); };
 const requireToken = (token: string) => { if (!S.tokens.includes(token)) fail("LOCKED", "Unlock Khlass to see balances", 401); };
 
 // ------------------------------------------------------------------ guard (80k)

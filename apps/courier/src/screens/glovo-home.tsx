@@ -8,7 +8,7 @@ import { Money } from "@/components/money";
 import { SplitBar } from "@/components/split-bar";
 import { ErrorView, Loading } from "@/components/state-views";
 import { Button } from "@/components/ui/button";
-import { bank, partner } from "@/config/partner";
+import { connect, partner } from "@/config/partner";
 import { api, type GlovoToday, type KhlassStatus } from "@/lib/api";
 import { useI18n } from "@/lib/i18n";
 import { useApi } from "@/lib/use-api";
@@ -55,7 +55,7 @@ export default function GlovoHome() {
           <section className="overflow-hidden rounded-3xl bg-ink p-5 text-white" data-testid="khlass-banner">
             <div className="flex items-center gap-2 text-[13px] text-white/70">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={bank.mark} alt="" className="h-4 w-auto" />
+              <img src={connect.mark} alt="" className="h-4 w-auto" />
               {t("banner.eyebrow")}
             </div>
             <h2 className="mt-3 text-[24px] font-semibold leading-[1.15]">{t("banner.title")}</h2>
@@ -84,7 +84,7 @@ export default function GlovoHome() {
         ) : (
           <Link href="/khlass" className="flex items-center gap-4 rounded-3xl bg-card p-5" data-testid="khlass-enrolled">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={bank.mark} alt="" className="h-9 w-auto" />
+            <img src={connect.mark} alt="" className="h-9 w-auto" />
             <span className="flex-1">
               <span className="block font-semibold">{t("banner.enrolledTitle")}</span>
               <span className="block text-sm text-ink-soft">

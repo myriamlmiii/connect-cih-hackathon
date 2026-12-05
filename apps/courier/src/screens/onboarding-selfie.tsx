@@ -32,7 +32,7 @@ export default function SelfieStep() {
     <OnboardingShell
       step="selfie"
       footer={state === "done" ? (
-        <Button size="lg" onClick={() => router.push("/khlass/onboarding/otp")} data-testid="next">{t("common.continue")}</Button>
+        <Button size="lg" onClick={() => router.push("/khlass/onboarding/contract")} data-testid="next">{t("common.continue")}</Button>
       ) : (
         <Button size="lg" onClick={capture} disabled={state === "scanning"} data-testid="capture-selfie">
           {state === "scanning" ? t("onboarding.selfie.checking") : t("onboarding.selfie.cta")}
