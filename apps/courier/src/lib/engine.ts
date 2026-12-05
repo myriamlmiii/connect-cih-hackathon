@@ -217,7 +217,7 @@ function claim(shiftId: string): PayoutRec {
   const split: Split = { tax, cnss, repayment, guard, savings, spend: left - savings };
 
   const transfer_id = next("TRF");
-  S.bank.push({ date: sh.work_date, amount: sh.advance, label: "Khlass Daba — Glovo", channel: "Virement instantané" });
+  S.bank.push({ date: sh.work_date, amount: sh.advance, label: "Connect — Glovo", channel: "Virement instantané" });
   for (const pot of ["tax", "cnss", "guard", "savings", "spend"] as const) {
     if (split[pot]) S.ledger.push({ date: sh.work_date, pot, amount: split[pot], kind: "allocation" });
   }

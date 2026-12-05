@@ -17,9 +17,12 @@ import { useNav } from "@/lib/nav";
 import { triggerRefresh } from "@/lib/refresh";
 import { useSession } from "@/lib/session";
 import { BEATS, type NodeKey } from "@/lib/story/beats";
+import { playChime } from "@/lib/story/sound";
 import { cn } from "@/lib/utils";
 
+import { ApiDrawer, Notes } from "./drawer";
 import { PhoneOverlay, type Overlay } from "./overlays";
+import { ClosingCard, ConsoleCards, SofacChip, Timelapse } from "./panels";
 import { Ribbon, RIBBON_W, type CoinRun } from "./ribbon";
 
 const W = 1280;
@@ -54,7 +57,14 @@ export function StoryStage() {
   const [shiftEnded, setShiftEnded] = useState(false);
   const [scale, setScale] = useState(1);
   const [stageLang] = useState<Locale>("en");
-  const [, setMuted] = useState(false); // wired for Phase 2 (payout sound)
+  const [muted, setMuted] = useState(false);
+  const mutedRef = useRef(false);
+  mutedRef.current = muted;
+  const [drawer, setDrawer] = useState(false);
+  const [notes, setNotes] = useState(false);
+  const [weekly, setWeekly] = useState<number[]>([]);
+  const [morph, setMorph] = useState(0);
+  const [autoplay, setAutoplay] = useState(false);
   const run = useRef(0);
   const coinId = useRef(0);
   const tokenRef = useRef<string | null>(null);
@@ -67,7 +77,7 @@ export function StoryStage() {
     return () => window.removeEventListener("resize", fit);
   }, []);
 
-  const send = useCallback((amount: number, path: NodeKey[], seconds = 3) => {
+  const send = useCallback((amount: number | null, path: NodeKey[], seconds = 3) => {
     setCoin({ id: ++coinId.current, amount, path, seconds });
   }, []);
 
@@ -128,7 +138,39 @@ export function StoryStage() {
       await sleep(3000); if (dead()) return;
       await tap("get-paid", dead);
     }
-  }, [enterScene, send, setLocale]);
+
+    if (i === 6) { // time-lapse: declaration ready (2 s), then the 80k Guard (2 s)
+      const w = await api.wallet(DEMO_COURIER, tokenRef.current ?? "");
+      if (dead()) return;
+      setWeekly(w.weekly.map((x) => x.total));
+      await sleep(2400); if (dead()) return;
+      await enterScene("guard");
+    }
+
+    if (i === 7) { // credit: score ring fills to 827, three reasons, then the Sofac offer
+      setLit(ALL);
+      const tk = tokenRef.current ?? "";
+      const [p, a] = await Promise.all([api.passport(DEMO_COURIER, tk), api.advance(DEMO_COURIER, tk)]);
+      if (dead()) return;
+      setOverlay({ kind: "credit", score: p.score, offer: null });
+      await sleep(3800); if (dead()) return;
+      setOverlay({ kind: "credit", score: p.score, offer: { amount: a.amount, rateBps: a.repayment_bps } });
+    }
+
+    if (i === 8) { // the bank side: Glovo repays CIH weekly (the coin skips Connect and Lana Cash)
+      setLit(["glovo", "cih"]);
+      await sleep(1800); if (dead()) return;
+      send(null, ["glovo", "cih"], 2.8);
+    }
+
+    if (i === 9) { // plugin proof: same module, Glovo shell → CIH Mobile shell
+      replace("/khlass");
+      await sleep(2600); if (dead()) return;
+      setMorph((m) => m + 1);
+      await sleep(350); if (dead()) return;
+      replace("/cih");
+    }
+  }, [enterScene, replace, send, setLocale]);
 
   /** The juror presses "End shift": money travels, the phone rings, the courier taps, the balance counts up. */
   const endShift = useCallback(async () => {
@@ -139,6 +181,7 @@ export function StoryStage() {
     send(31200, ALL, reduce ? 0.1 : 3.2);
     await sleep(reduce ? 200 : 3400); if (dead()) return;
     setOverlay({ kind: "lock", notif: true, amount: 31200 });
+    playChime(mutedRef.current);
     await sleep(1800); if (dead()) return;
     setOverlay(null);
     await sleep(1200); if (dead()) return;
@@ -151,9 +194,22 @@ export function StoryStage() {
   useEffect(() => {
     if (startedRef.current) return;
     startedRef.current = true;
-    const q = Number(new URLSearchParams(window.location.search).get("beat"));
+    const params = new URLSearchParams(window.location.search);
+    setAutoplay(params.get("autoplay") === "1");
+    const q = Number(params.get("beat"));
     void enter(q >= 1 && q <= BEATS.length ? q - 1 : 0);
   }, [enter]);
+
+  // ?autoplay=1 — every beat on a timer; "End shift" is pressed for the presenter.
+  useEffect(() => {
+    if (!autoplay || beat >= BEATS.length - 1) return;
+    const ms = [6000, 5500, 19000, 15500, 6500, 9500, 11500, 12500, 9500][beat];
+    const ids: number[] = [];
+    if (beat === SHIFT_BEAT) ids.push(window.setTimeout(() => void endShift(), 1500));
+    ids.push(window.setTimeout(() => go(beat + 1), ms));
+    return () => ids.forEach(window.clearTimeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoplay, beat]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -167,6 +223,8 @@ export function StoryStage() {
       else if (k === "0") go(9);
       else if (k === "r" || k === "R") go(0);
       else if (k === "m" || k === "M") setMuted((m) => !m);
+      else if (k === "a" || k === "A") setDrawer((v) => !v);
+      else if (k === "p" || k === "P") setNotes((v) => !v);
       else if (k === "f" || k === "F") {
         if (document.fullscreenElement) void document.exitFullscreen(); else void document.documentElement.requestFullscreen?.();
       }
@@ -187,11 +245,14 @@ export function StoryStage() {
           className="absolute"
           style={{ left: 160, top: 10 }}
           animate={{ opacity: b.phone === "hidden" ? 0 : 1, x: b.phone === "hidden" ? -60 : 0 }}
+          data-morph={morph}
           transition={{ duration: dur, ease: "easeOut" }}
           aria-hidden={b.phone === "hidden"}
         >
           <PhoneFrame fixedScale={PHONE_SCALE}>
-            <PhoneScreen />
+            <motion.div key={`m${morph}`} className="flex min-h-0 flex-1 flex-col" initial={morph ? { opacity: 0, scale: 0.94 } : false} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.45, ease: "easeOut" }}>
+              <PhoneScreen />
+            </motion.div>
             <PhoneOverlay overlay={overlay} />
           </PhoneFrame>
         </motion.div>
@@ -203,9 +264,17 @@ export function StoryStage() {
         {beat === 1 && <TodayVsConnect lang={stageLang} reduce={!!reduce} />}
 
         {/* the money ribbon, centre-right */}
-        <div className="absolute" style={{ left: 590, top: 250 }}>
+        <motion.div className="absolute" style={{ left: 590, top: 250 }} animate={beat === 8 ? { x: -270, y: 190 } : { x: 0, y: 0 }} transition={{ duration: dur }}>
           <Ribbon state={b.ribbon} lit={lit} coin={coin} lang={stageLang} />
-        </div>
+        </motion.div>
+
+        {beat === 6 && weekly.length > 0 && <Timelapse lang={stageLang} weekly={weekly} />}
+        {beat === 7 && <SofacChip lang={stageLang} />}
+        {beat === 8 && <ConsoleCards lang={stageLang} />}
+        {beat === 9 && <ClosingCard lang={stageLang} />}
+
+        <ApiDrawer open={drawer} beat={beat + 1} />
+        <Notes open={notes} beat={beat + 1} lang={stageLang} />
 
         {/* End shift: the juror's button */}
         <AnimatePresence>

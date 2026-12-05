@@ -432,14 +432,57 @@
       "glovo": "Glovo",
       "connect": "Connect",
       "cih": "CIH treasury",
-      "lana": "Lana Cash wallet"
+      "lana": "Lana Cash wallet",
+      "sofac": "Sofac"
     },
-    "hint": "→ next · ← back · 1–0 jump · R reset · F fullscreen · M mute"
+    "hint": "→ next · ← back · 1–0 jump · R reset · F fullscreen · M mute",
+    "day": "Day {n}",
+    "console": {
+      "paid": "Paid tonight",
+      "paidSub": "couriers",
+      "owes": "Glovo owes CIH",
+      "owesSub": "covered by reserve",
+      "warn": "Early warning",
+      "warnSub": "income, repayments paused",
+      "title": "CIH console"
+    },
+    "closing": {
+      "title": "Connect × CIH Bank",
+      "sub": "Daily pay, automatic tax and credit for platform couriers",
+      "c1": "Platform-embedded finance",
+      "c2": "Banking-backed daily payouts",
+      "c3": "Credit from verified income",
+      "n1": "Tonight",
+      "n1l": "payout",
+      "n2": "0 MAD",
+      "n2l": "fee",
+      "n3": "3 months",
+      "n3l": "to credit"
+    },
+    "notes": {
+      "b1": "Open on the word every courier says: Khlass, did I get paid? Then reveal the name: Connect.",
+      "b2": "Youssef, 24, Glovo courier, auto-entrepreneur. He waits for his money, gets cash, and banks refuse him: they ask for 24 months.",
+      "b3": "Inside the Glovo app he opens a Connect card in two minutes and signs with an SMS code. Connect is a plugin; Lana Cash holds the wallet.",
+      "b4": "A juror presses End shift. Glovo confirms, CIH pays the same evening, free. Connect instructs; it never holds the money.",
+      "b5": "Every payout is split before he can spend it: tax, CNSS, savings, spending.",
+      "b6": "Customer cash is netted: 312 earned, 200 held, 112 paid. Glovo keeps its cash process.",
+      "b7": "At quarter end the declaration is ready and the tax is already saved. The 80k Guard warns before the threshold.",
+      "b8": "After three months of verified payouts: an explainable score and a Sofac advance paid to the garage, repaid as 8% of each payout. The score is a rules model today: say so to the AI juror.",
+      "b9": "CIH's view, three cards. CIH advances, Glovo repays weekly by automatic debit; the early warning pauses repayments if income drops.",
+      "b10": "Same module inside CIH Mobile: any platform can plug in, his account stays. Close: paid today, compliant automatically, bankable in 3 months instead of 24."
+    }
   },
   "phoneStory": {
     "notifApp": "Connect",
     "notifBody": "{amount} available now",
     "jarsTitle": "Sorted before you spend it",
-    "lockDate": "Monday 4 January"
+    "lockDate": "Monday 4 January",
+    "scoreLabel": "Income score",
+    "r1": "Regular payouts",
+    "r2": "3 months active",
+    "r3": "Saves 10%",
+    "offerTitle": "Pre-approved by Sofac",
+    "offerPaid": "paid to the garage",
+    "offerShare": "{rate} of each payout"
   }
 }

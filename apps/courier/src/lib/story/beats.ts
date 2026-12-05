@@ -9,8 +9,6 @@ export type Beat = {
   phone: "live" | "black" | "hidden";
   ribbon: "off" | "on" | "dim";
   clock: boolean;
-  /** Phase 2: choreography not built yet, the beat only shows its caption and a scene. */
-  phase2?: boolean;
 };
 
 export const BEATS: Beat[] = [
@@ -20,8 +18,8 @@ export const BEATS: Beat[] = [
   { scene: "payday", phone: "live", ribbon: "on", clock: true },
   { scene: "receipt", phone: "live", ribbon: "dim", clock: true },
   { scene: "cash-day", phone: "live", ribbon: "on", clock: false },
-  { scene: "declaration", phone: "live", ribbon: "off", clock: false, phase2: true },
-  { scene: "passport", phone: "live", ribbon: "off", clock: false, phase2: true },
-  { scene: null, phone: "hidden", ribbon: "off", clock: false, phase2: true },
-  { scene: "cih-mobile", phone: "live", ribbon: "off", clock: false, phase2: true },
+  { scene: "declaration", phone: "live", ribbon: "off", clock: false },
+  { scene: "passport", phone: "live", ribbon: "on", clock: false },
+  { scene: null, phone: "hidden", ribbon: "on", clock: false },
+  { scene: "cih-mobile", phone: "live", ribbon: "off", clock: false },
 ];

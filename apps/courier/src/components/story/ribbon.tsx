@@ -13,7 +13,7 @@ import type { Locale } from "@/lib/format";
 import { NODE_ORDER, type NodeKey } from "@/lib/story/beats";
 import { cn } from "@/lib/utils";
 
-export type CoinRun = { id: number; amount: number; path: NodeKey[]; seconds?: number };
+export type CoinRun = { id: number; amount: number | null; path: NodeKey[]; seconds?: number };
 
 export const RIBBON_W = 640;
 const NODE_W = 128;
@@ -58,7 +58,7 @@ export function Ribbon({ state, lit, coin, lang }: { state: "off" | "on" | "dim"
         animate={controls}
         data-testid="coin"
       >
-        {coin ? formatAmount(coin.amount, "en", { decimals: false }) : ""}
+        {coin && coin.amount !== null ? formatAmount(coin.amount, "en", { decimals: false }) : ""}
       </motion.div>
     </motion.div>
   );

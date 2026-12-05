@@ -156,7 +156,7 @@ def claim_payout(ctx: Ctx, courier_id: str, shift_id: str) -> dict:
         alloc = split_payout(inputs)
         executed = ctx.cih.transfer(
             debit_account_id=ctx.cih.advances_account_id, credit_account_id=courier.cih_account_id,
-            amount=shift.advance, reference=f"Khlass Daba {shift.shift_id}", value_date=shift.work_date,
+            amount=shift.advance, reference=f"Connect payout {shift.shift_id}", value_date=shift.work_date,
             idempotency_key=f"payout:{shift.shift_id}")
     except Exception as exc:
         ctx.session.rollback()
