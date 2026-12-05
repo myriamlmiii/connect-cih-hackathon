@@ -6,6 +6,8 @@ CIH Bank "Seamless Banking" hackathon, Track 2 (micro-businesses, freelancers an
 
 > Concept prototype — not affiliated with Glovo. Banking APIs are mocked behind one adapter. The code and folder names still say "Khlass" (the earlier working name): read Khlass = Connect.
 
+**Live demo:** https://connect-cih.vercel.app/story · juror mode (scan [`docs/qr-juror.png`](docs/qr-juror.png)): https://connect-cih.vercel.app/?mode=juror
+
 ## Run it (one command)
 
 Requirements: Node 20+.
