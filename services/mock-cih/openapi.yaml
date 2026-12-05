@@ -1,0 +1,1031 @@
+openapi: 3.1.0
+info:
+  title: CIH Bank API — mock for Khlass
+  description: Placeholder endpoints mirroring the capabilities Khlass needs. Replace
+    names with CIH's toolkit.
+  version: 0.1.0
+paths:
+  /customers:
+    post:
+      tags:
+      - Onboarding
+      summary: Create Customer
+      operationId: create_customer_customers_post
+      parameters:
+      - name: idempotency-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Idempotency-Key
+      - name: x-api-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomerIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /accounts:
+    post:
+      tags:
+      - Onboarding
+      summary: Create Account
+      operationId: create_account_accounts_post
+      parameters:
+      - name: idempotency-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Idempotency-Key
+      - name: x-api-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /accounts/{account_id}/balance:
+    get:
+      tags:
+      - Accounts
+      summary: Get Balance
+      operationId: get_balance_accounts__account_id__balance_get
+      parameters:
+      - name: account_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Account Id
+      - name: x-api-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BalanceOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /accounts/{account_id}/transactions:
+    get:
+      tags:
+      - Accounts
+      summary: List Transactions
+      operationId: list_transactions_accounts__account_id__transactions_get
+      parameters:
+      - name: account_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Account Id
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          default: 50
+          title: Limit
+      - name: x-api-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionList'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /transfers:
+    post:
+      tags:
+      - Payments
+      summary: Create Transfer
+      operationId: create_transfer_transfers_post
+      parameters:
+      - name: idempotency-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Idempotency-Key
+      - name: x-api-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransferOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /card-payments:
+    post:
+      tags:
+      - Payments
+      summary: Card Payment
+      operationId: card_payment_card_payments_post
+      parameters:
+      - name: idempotency-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Idempotency-Key
+      - name: x-api-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CardPaymentIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /payment-requests:
+    post:
+      tags:
+      - Lana Cash
+      summary: Create Payment Request
+      operationId: create_payment_request_payment_requests_post
+      parameters:
+      - name: x-api-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PaymentRequestIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentRequestOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /payment-requests/{request_id}/simulate-payment:
+    post:
+      tags:
+      - Lana Cash
+      summary: 'Mock only: a customer pays the QR (e.g. a tip)'
+      operationId: simulate_qr_payment_payment_requests__request_id__simulate_payment_post
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Request Id
+      - name: x-api-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PayRequestIn'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /loans/offers:
+    post:
+      tags:
+      - Sofac
+      summary: Create Loan Offer
+      operationId: create_loan_offer_loans_offers_post
+      parameters:
+      - name: x-api-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanOfferIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /loans/{loan_id}/accept:
+    post:
+      tags:
+      - Sofac
+      summary: Accept Loan
+      operationId: accept_loan_loans__loan_id__accept_post
+      parameters:
+      - name: loan_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Loan Id
+      - name: x-api-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /loans/{loan_id}/repayments:
+    post:
+      tags:
+      - Sofac
+      summary: Repay Loan
+      operationId: repay_loan_loans__loan_id__repayments_post
+      parameters:
+      - name: loan_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Loan Id
+      - name: idempotency-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Idempotency-Key
+      - name: x-api-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoanRepaymentIn'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoanOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /payments:
+    post:
+      tags:
+      - Payments
+      summary: Pay a merchant (e.g. Sofac disbursing an advance straight to the partner
+        garage)
+      operationId: merchant_payment_payments_post
+      parameters:
+      - name: idempotency-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Idempotency-Key
+      - name: x-api-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MerchantPaymentIn'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentOut'
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+  /_admin/reset:
+    post:
+      tags:
+      - Mock admin
+      summary: 'Mock only: reset all state'
+      operationId: reset__admin_reset_post
+      parameters:
+      - name: x-api-key
+        in: header
+        required: false
+        schema:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: X-Api-Key
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '422':
+          description: Validation Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HTTPValidationError'
+components:
+  schemas:
+    AccountIn:
+      properties:
+        customer_id:
+          type: string
+          title: Customer Id
+        product:
+          type: string
+          title: Product
+          default: compte_khlass
+      type: object
+      required:
+      - customer_id
+      title: AccountIn
+    AccountOut:
+      properties:
+        account_id:
+          type: string
+          title: Account Id
+        customer_id:
+          type: string
+          title: Customer Id
+        rib:
+          type: string
+          title: Rib
+        product:
+          type: string
+          title: Product
+        status:
+          type: string
+          enum:
+          - active
+          - blocked
+          title: Status
+      type: object
+      required:
+      - account_id
+      - customer_id
+      - rib
+      - product
+      - status
+      title: AccountOut
+    Amount:
+      properties:
+        value:
+          type: string
+          title: Value
+          description: Decimal string, 2 decimals max
+          examples:
+          - '312.00'
+        currency:
+          type: string
+          const: MAD
+          title: Currency
+          default: MAD
+      type: object
+      required:
+      - value
+      title: Amount
+    BalanceOut:
+      properties:
+        account_id:
+          type: string
+          title: Account Id
+        available:
+          $ref: '#/components/schemas/Amount'
+        booked:
+          $ref: '#/components/schemas/Amount'
+        as_of:
+          type: string
+          format: date-time
+          title: As Of
+      type: object
+      required:
+      - account_id
+      - available
+      - booked
+      - as_of
+      title: BalanceOut
+    CardPaymentIn:
+      properties:
+        account_id:
+          type: string
+          title: Account Id
+        merchant:
+          $ref: '#/components/schemas/Merchant'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        reference:
+          type: string
+          title: Reference
+          default: ''
+        value_date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Value Date
+      type: object
+      required:
+      - account_id
+      - merchant
+      - amount
+      title: CardPaymentIn
+    CustomerIn:
+      properties:
+        first_name:
+          type: string
+          title: First Name
+        last_name:
+          type: string
+          title: Last Name
+        national_id:
+          type: string
+          title: National Id
+          description: CNIE number
+        phone:
+          type: string
+          title: Phone
+        kyc_evidence:
+          additionalProperties: true
+          type: object
+          title: Kyc Evidence
+          description: References to the CNIE photo, selfie and OTP check
+      type: object
+      required:
+      - first_name
+      - last_name
+      - national_id
+      - phone
+      title: CustomerIn
+    CustomerOut:
+      properties:
+        customer_id:
+          type: string
+          title: Customer Id
+        kyc_status:
+          type: string
+          enum:
+          - verified
+          - pending
+          - rejected
+          title: Kyc Status
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+      type: object
+      required:
+      - customer_id
+      - kyc_status
+      - created_at
+      title: CustomerOut
+    HTTPValidationError:
+      properties:
+        detail:
+          items:
+            $ref: '#/components/schemas/ValidationError'
+          type: array
+          title: Detail
+      type: object
+      title: HTTPValidationError
+    LoanOfferIn:
+      properties:
+        customer_id:
+          type: string
+          title: Customer Id
+        account_id:
+          type: string
+          title: Account Id
+        amount:
+          $ref: '#/components/schemas/Amount'
+        purpose:
+          type: string
+          title: Purpose
+        fee_rate_bps:
+          type: integer
+          maximum: 5000.0
+          minimum: 0.0
+          title: Fee Rate Bps
+        repayment_share_bps:
+          type: integer
+          maximum: 10000.0
+          minimum: 0.0
+          title: Repayment Share Bps
+      type: object
+      required:
+      - customer_id
+      - account_id
+      - amount
+      - purpose
+      - fee_rate_bps
+      - repayment_share_bps
+      title: LoanOfferIn
+    LoanOut:
+      properties:
+        loan_id:
+          type: string
+          title: Loan Id
+        lender:
+          type: string
+          title: Lender
+          default: Sofac (CREDIZ)
+        status:
+          type: string
+          enum:
+          - offered
+          - active
+          - repaid
+          title: Status
+        amount:
+          $ref: '#/components/schemas/Amount'
+        fee:
+          $ref: '#/components/schemas/Amount'
+        total_to_repay:
+          $ref: '#/components/schemas/Amount'
+        outstanding:
+          $ref: '#/components/schemas/Amount'
+        purpose:
+          type: string
+          title: Purpose
+        repayment_share_bps:
+          type: integer
+          title: Repayment Share Bps
+      type: object
+      required:
+      - loan_id
+      - status
+      - amount
+      - fee
+      - total_to_repay
+      - outstanding
+      - purpose
+      - repayment_share_bps
+      title: LoanOut
+    LoanRepaymentIn:
+      properties:
+        debit_account_id:
+          type: string
+          title: Debit Account Id
+        amount:
+          $ref: '#/components/schemas/Amount'
+        reference:
+          type: string
+          title: Reference
+        value_date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Value Date
+      type: object
+      required:
+      - debit_account_id
+      - amount
+      - reference
+      title: LoanRepaymentIn
+    Merchant:
+      properties:
+        name:
+          type: string
+          title: Name
+        mcc:
+          type: string
+          title: Mcc
+          description: Merchant category code
+          default: '9311'
+        account_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Account Id
+      type: object
+      required:
+      - name
+      title: Merchant
+    MerchantPaymentIn:
+      properties:
+        debit_account_id:
+          type: string
+          title: Debit Account Id
+        merchant:
+          $ref: '#/components/schemas/Merchant'
+        amount:
+          $ref: '#/components/schemas/Amount'
+        reference:
+          type: string
+          title: Reference
+        value_date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Value Date
+      type: object
+      required:
+      - debit_account_id
+      - merchant
+      - amount
+      - reference
+      title: MerchantPaymentIn
+    PayRequestIn:
+      properties:
+        amount:
+          $ref: '#/components/schemas/Amount'
+        payer:
+          type: string
+          title: Payer
+          default: Client Lana Cash
+        value_date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Value Date
+      type: object
+      required:
+      - amount
+      title: PayRequestIn
+    PaymentOut:
+      properties:
+        payment_id:
+          type: string
+          title: Payment Id
+        status:
+          type: string
+          enum:
+          - executed
+          - rejected
+          title: Status
+        executed_at:
+          type: string
+          format: date-time
+          title: Executed At
+        value_date:
+          type: string
+          format: date
+          title: Value Date
+      type: object
+      required:
+      - payment_id
+      - status
+      - executed_at
+      - value_date
+      title: PaymentOut
+    PaymentRequestIn:
+      properties:
+        account_id:
+          type: string
+          title: Account Id
+        label:
+          type: string
+          title: Label
+        amount:
+          anyOf:
+          - $ref: '#/components/schemas/Amount'
+          - type: 'null'
+      type: object
+      required:
+      - account_id
+      - label
+      title: PaymentRequestIn
+    PaymentRequestOut:
+      properties:
+        request_id:
+          type: string
+          title: Request Id
+        qr_payload:
+          type: string
+          title: Qr Payload
+        network:
+          type: string
+          title: Network
+          default: Lana Cash
+        expires_at:
+          type: string
+          format: date-time
+          title: Expires At
+      type: object
+      required:
+      - request_id
+      - qr_payload
+      - expires_at
+      title: PaymentRequestOut
+    TransactionList:
+      properties:
+        account_id:
+          type: string
+          title: Account Id
+        transactions:
+          items:
+            $ref: '#/components/schemas/TransactionOut'
+          type: array
+          title: Transactions
+      type: object
+      required:
+      - account_id
+      - transactions
+      title: TransactionList
+    TransactionOut:
+      properties:
+        transaction_id:
+          type: string
+          title: Transaction Id
+        booking_date:
+          type: string
+          format: date
+          title: Booking Date
+        amount:
+          $ref: '#/components/schemas/Amount'
+        direction:
+          type: string
+          enum:
+          - credit
+          - debit
+          title: Direction
+        counterparty:
+          type: string
+          title: Counterparty
+        reference:
+          type: string
+          title: Reference
+        channel:
+          type: string
+          title: Channel
+      type: object
+      required:
+      - transaction_id
+      - booking_date
+      - amount
+      - direction
+      - counterparty
+      - reference
+      - channel
+      title: TransactionOut
+    TransferIn:
+      properties:
+        debit_account_id:
+          type: string
+          title: Debit Account Id
+        credit_account_id:
+          type: string
+          title: Credit Account Id
+        amount:
+          $ref: '#/components/schemas/Amount'
+        reference:
+          type: string
+          title: Reference
+        value_date:
+          anyOf:
+          - type: string
+            format: date
+          - type: 'null'
+          title: Value Date
+      type: object
+      required:
+      - debit_account_id
+      - credit_account_id
+      - amount
+      - reference
+      title: TransferIn
+    TransferOut:
+      properties:
+        transfer_id:
+          type: string
+          title: Transfer Id
+        status:
+          type: string
+          enum:
+          - executed
+          - rejected
+          title: Status
+        scheme:
+          type: string
+          enum:
+          - instant
+          - internal
+          title: Scheme
+        executed_at:
+          type: string
+          format: date-time
+          title: Executed At
+        value_date:
+          type: string
+          format: date
+          title: Value Date
+      type: object
+      required:
+      - transfer_id
+      - status
+      - scheme
+      - executed_at
+      - value_date
+      title: TransferOut
+    ValidationError:
+      properties:
+        loc:
+          items:
+            anyOf:
+            - type: string
+            - type: integer
+          type: array
+          title: Location
+        msg:
+          type: string
+          title: Message
+        type:
+          type: string
+          title: Error Type
+        input:
+          title: Input
+        ctx:
+          type: object
+          title: Context
+      type: object
+      required:
+      - loc
+      - msg
+      - type
+      title: ValidationError

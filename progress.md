@@ -1,0 +1,41 @@
+# Progress
+
+## Phase 0 — Setup ✅ (27 Nov 2026)
+- `SPEC.md` written from the team brief; resolved defaults and open assumptions listed in sections 9–10.
+- Monorepo scaffolded; `CLAUDE.md`; `.claude/settings.json` (deny `.env*`/secrets, Stop hook → `node scripts/check.mjs`).
+- Brand assets: CIH Bank, CIH mark, Lana Cash, Sofac (transparent PNGs) in `assets/brand/`. Glovo logo: drop `glovo.svg` or `glovo.png` in `apps/courier/public/brand/` (renders as text until then).
+- Cross-platform scripts: `npm run setup | dev | test | test:api | e2e | openapi`.
+
+## Phase 1 — Core journey ✅ (27 Nov 2026)
+- Domain (pure, int centimes): netting, split waterfall, cumulative tax/CNSS, declaration, 80k Guard projection + reserve.
+- Mock CIH API (standalone FastAPI, OpenAPI in `services/mock-cih/openapi.yaml`), `CIHClient` interface, HTTP adapter (only file aware of the wire format), in-process mode for offline demos.
+- Glovo webhook (HMAC-SHA256, idempotent on shift_id, consent required), weekly settlement, privacy endpoint for the platform.
+- Glovo simulator + presenter actions: next shift, shift with cash (312 / 200 → 112), quarter end (Q1 = exactly MAD 21,000).
+- Courier app screens 1–7 in FR / AR (RTL) / EN, mock biometric/PIN lock, presenter panel (`?presenter=1` or key P).
+
+### Independent review (read-only reviewer, against SPEC.md) — fixed
+1. Concurrent "Get paid now" requests could double-write the ledger → atomic claim (`available → claiming` with a row-count check) + unique payout per shift. Regression test fires 6 parallel claims.
+2. A declaration could be confirmed before quarter end and freeze stale figures → confirm/pay only accept the quarter that has ended. Test added.
+3. Platform-sent withholding did not change the 1% base → the part the client withheld on is excluded from the taxable base; replays with a different withholding are a 409. Test added.
+4. Wallet always said "tax already saved" → readiness now carries `already_saved`; the pots-match line only shows when true.
+5. 80k Guard copy implied the client bears the 30% → reworded in FR/EN/AR: the client withholds and pays the tax office; payouts are lower.
+6. Declaration label for the over-threshold turnover was wrong → relabelled.
+Also fixed: onboarding dead-end on `identity_checked`, split save error state, chart legend shows the 80k reserve, banner copy "Get paid today", quarter-end presenter note.
+
+Open nits (not blocking the demo): biometric unlock needs no credential and tokens never expire (fine offline; harden before any public deploy in Phase 3); a leftover 80k reserve is not released at year end; the payout-time Guard projection counts only paid shifts while the Guard screen counts all received shifts.
+
+### Evidence
+- `pytest`: 43 passed (domain unit tests incl. 2,000 generated split cases; API journey, webhook security, privacy, idempotency, determinism, concurrency, review regressions).
+- `tsc --noEmit` (courier): clean. `next build`: clean.
+- Playwright: 2 passed — full journey screens 1–7 (12.3 s) and Arabic RTL.
+- Live check: quarter end → 65 shifts, turnover 21,000.00, tax pot 210.00, ledger == CIH balance; Guard crossing 1 Dec 2027, reserve target 2,139.99.
+
+## Next — Phase 2
+Synthetic data generator, income score (GradientBoosting + SHAP reasons), passport, Sofac advance (8% of each payout), CIH Risk Console, Platform Console, CIH Mobile mirror.
+
+## 28 Nov 2026 — Darija replaces French
+- New `apps/courier/src/i18n/ary.json` (Moroccan Darija, Arabic script); `fr.json` removed. Locale code `ary`, default, RTL. Switcher: الدارجة / عربية / EN. Fallback dictionary is now English.
+- CIH Mobile transaction labels and channels and the partner-garage label are translated (they were French in every language).
+- `scripts-package.mjs`: fixed Windows path separators (the offline package kept `./_next` references on Windows).
+- e2e expectations updated to Darija (date "1 دجنبر 2027", amounts "3.000,00"); not re-run yet (needs `npx playwright install chromium`).
+- Glovo logo added: `apps/courier/public/brand/glovo.svg` (teal wordmark, Wikimedia Commons File:Glovo_teal_logo.svg); wired in `partner.ts`.

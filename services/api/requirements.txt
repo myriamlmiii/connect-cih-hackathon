@@ -1,0 +1,9 @@
+# Khlass API. Install from repo root with: npm run setup  (or: pip install -r services/api/requirements.txt)
+fastapi>=0.115
+uvicorn>=0.30
+sqlmodel>=0.0.22
+pydantic>=2.7
+pydantic-settings>=2.4
+httpx>=0.27
+pyyaml>=6
+-e ../mock-cih

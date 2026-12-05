@@ -1,0 +1,14 @@
+{
+  "_comment": "Placeholder endpoint names until CIH's API toolkit is received. Only this file and services/api/integration/cih_http.py change when moving to the real sandbox.",
+  "create_customer": "POST /customers",
+  "create_account": "POST /accounts",
+  "get_balance": "GET /accounts/{account_id}/balance",
+  "list_transactions": "GET /accounts/{account_id}/transactions",
+  "transfer": "POST /transfers",
+  "card_payment": "POST /card-payments",
+  "payment_request": "POST /payment-requests",
+  "loan_offer": "POST /loans/offers",
+  "loan_accept": "POST /loans/{loan_id}/accept",
+  "merchant_payment": "POST /payments",
+  "loan_repayment": "POST /loans/{loan_id}/repayments"
+}

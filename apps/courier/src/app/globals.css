@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/*
+ * Khlass design tokens.
+ * Principle: money that is yours is in colour, money that belongs to obligations is tagged and named.
+ * One accent inside Khlass: CIH orange. Glovo colours appear only in the Glovo shell.
+ */
+@theme {
+  --font-sans: "Rubik Variable", "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink: #1d1d1b; /* CIH logo ink */
+  --color-ink-soft: #545b66;
+  --color-ink-faint: #8a929c;
+  --color-line: #e4e8ed;
+  --color-paper: #f4f6f8;
+  --color-card: #ffffff;
+  --color-stage: #dfe4ea;
+
+  --color-cih: #e9500d; /* CIH orange, sampled from the logo */
+  --color-cih-deep: #b83c05;
+  --color-cih-wash: #fdeee6;
+  --color-cih-blue: #00a1e5;
+
+  --color-glovo: #ffc244;
+  --color-glovo-green: #00a082;
+
+  /* pots — validated categorical palette (CVD-safe, >= 3:1 on white) */
+  --color-pot-tax: #6b5fd3;
+  --color-pot-cnss: #2fa37b;
+  --color-pot-savings: #0a9bdd;
+  --color-pot-spend: #e9500d;
+
+  --color-good: #12805c;
+  --color-good-wash: #e6f4ee;
+  --color-warn: #a35200;
+  --color-warn-wash: #fff3e0;
+
+  --radius-phone: 52px;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    @apply bg-stage text-ink antialiased;
+    font-feature-settings: "tnum" 1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cih);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+@utility hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgb(255 255 255 / 0.55) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

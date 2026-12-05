@@ -1,0 +1,391 @@
+{
+  "common": {
+    "back": "Back",
+    "by": "with",
+    "close": "Close",
+    "continue": "Continue",
+    "language": "Language",
+    "loading": "Loading",
+    "retry": "Try again",
+    "conceptBanner": "Hackathon concept prototype — not a CIH Bank, Lana Cash, Sofac or Glovo product. Simulated data: nothing is sent anywhere."
+  },
+  "errors": {
+    "title": "That didn't go through",
+    "generic": "That action didn't go through. Try again.",
+    "offlineTitle": "Khlass server unreachable",
+    "offlineBody": "Start the API with \"npm run dev\", then try again."
+  },
+  "glovo": {
+    "online": "Online",
+    "nav": "Glovo navigation",
+    "tabs": {
+      "home": "Home",
+      "orders": "Orders",
+      "profile": "Profile"
+    },
+    "greeting": "Good evening, {name}",
+    "shiftDone": "Today's shift is done",
+    "noShift": "No shift yet today",
+    "orders": "Orders",
+    "cashHeld": "Customer cash",
+    "week": "This week's earnings"
+  },
+  "banner": {
+    "eyebrow": "Khlass with CIH Bank",
+    "title": "Get paid today with Khlass",
+    "body": "Receive your ",
+    "bodyEnd": " tonight, free, already sorted.",
+    "barLabel": "Example split: tax, CNSS, savings, spending",
+    "cta": "Discover Khlass",
+    "enrolledTitle": "Khlass is on",
+    "enrolledBody": "Your earnings reach your CIH account the same evening.",
+    "lastPayout": "Last payout sent on {date}"
+  },
+  "welcome": {
+    "title": "Your pay, the same evening.",
+    "lead": "A CIH Bank account inside your Glovo app. You do the work, Khlass handles the rest.",
+    "p1Title": "Paid tonight, for free",
+    "p1Body": "As soon as Glovo confirms your shift, CIH pays you. No fees.",
+    "p2Title": "Already sorted for you",
+    "p2Body": "Tax, CNSS and savings set aside with every payout. The rest is yours.",
+    "p3Title": "Declaration ready, credit within reach",
+    "p3Body": "Your quarterly declaration is prepared. Your payouts build your credit file.",
+    "group": "CIH group",
+    "cta": "Open my CIH account",
+    "fine": "2 minutes, no branch visit. Khlass takes nothing from your earnings."
+  },
+  "onboarding": {
+    "progress": "Step {step} of {total}",
+    "stepOf": "Step {step} of {total}",
+    "steps": {
+      "id": "ID card",
+      "selfie": "Selfie",
+      "otp": "SMS code",
+      "consent": "Consent"
+    },
+    "id": {
+      "title": "Take a photo of your CNIE",
+      "body": "The front is enough. CIH checks your identity remotely with the national digital identity platform.",
+      "frame": "Place your card inside the frame",
+      "cta": "Photograph my CNIE",
+      "reading": "Reading the card…",
+      "done": "Card read: Youssef El Amrani"
+    },
+    "selfie": {
+      "title": "A selfie to confirm it's you",
+      "body": "We compare your face with the photo on your CNIE.",
+      "cta": "Take my selfie",
+      "checking": "Checking…",
+      "done": "Face matched with your CNIE"
+    },
+    "otp": {
+      "title": "Enter the code we sent by SMS",
+      "body": "Sent to {phone}.",
+      "digit": "Digit {n}",
+      "autofill": "Fill in the code (demo)",
+      "opening": "Opening your CIH account…"
+    },
+    "ready": {
+      "title": "Your CIH account is ready",
+      "body": "A real CIH Bank account, opened from your Glovo app.",
+      "active": "Active",
+      "accountName": "Account holder"
+    },
+    "consent": {
+      "title": "Share your Glovo earnings with CIH Bank?",
+      "body": "This is what lets CIH pay you the same evening and know your income.",
+      "sentTitle": "What Glovo sends to CIH",
+      "sent1": "Your confirmed shifts and earnings",
+      "sent2": "The customer cash you are holding",
+      "sent3": "Your courier ID",
+      "seenTitle": "What Glovo sees",
+      "seenBody": "Only that you are enrolled and that a payout was sent. Never your balances or pots.",
+      "legal": "In line with law 09-08 (CNDP). You can withdraw consent at any time; your account and history stay yours.",
+      "accept": "I agree",
+      "later": "Not now"
+    }
+  },
+  "split": {
+    "title": "Your split",
+    "lead": "Here is how tonight's {amount} will be sorted. You can change savings any time.",
+    "automatic": "Automatic",
+    "taxRule": "{rate} of your earnings, automatic",
+    "cnssRule": "{rate} of your earnings, automatic",
+    "cnssRuleProvisional": "{rate} of your earnings, provisional rate",
+    "savingsRule": "{rate} of what's left",
+    "spendRule": "Yours to spend, on your CIH card",
+    "savingsLabel": "Savings",
+    "savingsHint": "Set aside with every payout, available any time.",
+    "save": "Save my split"
+  },
+  "lock": {
+    "title": "Your balances are protected",
+    "body": "Glovo never sees your money. Unlock Khlass to show it.",
+    "biometric": "Unlock with Face ID",
+    "usePin": "Use my code",
+    "useBiometric": "Use Face ID",
+    "pinLabel": "4-digit code",
+    "pinHint": "Demo code: 1234",
+    "wrong": "Wrong code",
+    "delete": "Delete"
+  },
+  "pots": {
+    "tax": {
+      "name": "Tax",
+      "note": "1% of your earnings, for your declaration"
+    },
+    "cnss": {
+      "name": "CNSS / AMO",
+      "note": "Your social cover"
+    },
+    "guard": {
+      "name": "80k reserve",
+      "note": ""
+    },
+    "repayment": {
+      "name": "Repayment",
+      "note": ""
+    },
+    "savings": {
+      "name": "Savings",
+      "note": "{rate} of what's left"
+    },
+    "spend": {
+      "name": "Spending",
+      "note": "Yours, on your CIH card"
+    }
+  },
+  "wallet": {
+    "balance": "Your CIH account balance",
+    "potsMatch": "Your pots added up = your CIH balance",
+    "tonight": "Tonight, {date}",
+    "earned": "Earnings confirmed by Glovo",
+    "cashHeld": "Customer cash you are holding",
+    "withheld": "Withheld at source (Glovo)",
+    "availableNow": "Available now",
+    "cashExplainer": "You are holding {cash} of customer cash: that's Glovo's money, so we deduct it. Hand it back to Glovo as usual.",
+    "getPaid": "Get paid now",
+    "paying": "Transfer in progress…",
+    "free": "Free, instant CIH transfer",
+    "owed": "Your customer cash is more than you earned: you owe ",
+    "owedEnd": " to Glovo. Hand it back as usual; nothing is paid tonight.",
+    "declarationReady": "Your Q{q} {y} declaration is ready",
+    "declarationReadyBody": "The tax is already set aside. Check and confirm.",
+    "pots": "Your pots",
+    "taxWithReserve": "incl. 80k reserve",
+    "weekly": "Received per week",
+    "chartLabel": "Amounts received each week, by pot",
+    "weekOf": "Week of {date}",
+    "recent": "Latest payouts",
+    "potsMismatch": "Your pots and CIH balance differ: contact CIH",
+    "declarationReadyNotSaved": "Part of the tax still needs setting aside. Check before paying.",
+    "passportTitle": "Your income passport is ready",
+    "passportBody": "Your score is in: a Sofac advance is waiting for you.",
+    "loanTitle": "Sofac advance in progress",
+    "loanBody": "Left to repay: ",
+    "openCih": "See this account in CIH Mobile"
+  },
+  "payout": {
+    "title": "Payout",
+    "sent": "Paid into your CIH account, {date}",
+    "instant": "Instant CIH transfer, no fees",
+    "sorted": "Already sorted",
+    "confirmed": "Earnings confirmed by Glovo",
+    "cash": "Customer cash held",
+    "advanced": "Paid by CIH",
+    "fee": "Fees",
+    "reference": "Reference",
+    "done": "Back to Khlass"
+  },
+  "declaration": {
+    "title": "Declaration",
+    "period": "Quarter {q} {y}, {start} to {end}",
+    "taxDue": "Tax to pay",
+    "alreadySaved": "Already set aside",
+    "notYetSaved": "Not fully set aside yet",
+    "turnover": "Turnover",
+    "withheld": "Part above MAD 80,000 (withheld at source by the client)",
+    "rate": "Rate (services)",
+    "shifts": "Shifts declared",
+    "deadline": "Pay before",
+    "progress": "Declaration steps",
+    "steps": {
+      "prepared": "Prepared",
+      "confirmed": "Confirmed",
+      "paid": "Paid"
+    },
+    "confirm": "I confirm my declaration",
+    "payOnPortal": "Pay on the official portal",
+    "portalMock": "Official portal (simulation)",
+    "card": "CIH Khlass card",
+    "pay": "Pay {amount}",
+    "paidTitle": "Declaration paid",
+    "paidBody": "Paid on {date} with your CIH card. Your receipt is saved.",
+    "noneTitle": "No declaration due",
+    "noneBody": "Your next declaration will be ready at quarter end, with the tax already set aside.",
+    "fine": "Khlass prepares your auto-entrepreneur declaration; you confirm it and pay on the official portal (Barid Al-Maghrib) with your CIH card."
+  },
+  "guard": {
+    "title": "The MAD 80,000 threshold",
+    "withClient": "Turnover with {client} in {year}",
+    "legendSoFar": "So far",
+    "legendProjected": "Year-end projection: {amount}",
+    "projectedCrossing": "You should pass MAD 80,000 on",
+    "explain": "Above MAD 80,000 with one client, {client} will withhold {rate} at source on the excess, instead of the usual {base}, and pay it to the tax office for you. Your payouts will be lower by that amount.",
+    "reserveTitle": "Your reserve to keep income steady",
+    "reserveBody": "After {date}, your payouts will be lower. Khlass sets {amount} aside before then, a little from each payout.",
+    "reserved": "{amount} already set aside",
+    "learningTitle": "Khlass is learning your rhythm",
+    "learningBody": "{days} more days of shifts and we can project your year.",
+    "safeTitle": "You will stay under MAD 80,000 with this client this year.",
+    "crossedTitle": "Threshold passed",
+    "crossedBody": "{client} now withholds {rate} at source on the excess. Your reserve offsets the lower payouts.",
+    "teaserWillCross": "Threshold expected on {date}. Khlass prepares for the withholding in advance.",
+    "teaserLearning": "Khlass is learning your rhythm to project your year.",
+    "teaserSafe": "You will stay under the threshold this year.",
+    "teaserCrossed": "Threshold passed: your reserve takes over.",
+    "fine": "The threshold and rate are settings: the 2027 finance bill may change them. Khlass helps you stay compliant and plan ahead."
+  },
+  "presenter": {
+    "title": "Presenter",
+    "hint": "Press P to hide",
+    "date": "Demo date",
+    "status": "Youssef",
+    "statuses": {
+      "invited": "Not enrolled yet",
+      "identity_checked": "Identity checked",
+      "account_open": "Account open",
+      "consented": "Khlass active"
+    },
+    "nextShift": "Next shift",
+    "nextShiftNote": "Glovo confirms a new shift with no cash",
+    "shiftWithCash": "Shift with cash",
+    "shiftWithCashNote": "Earned MAD 312, holding MAD 200 of customer cash",
+    "quarterEnd": "Simulate quarter end",
+    "quarterEndNote": "Jump to quarter end: shifts paid, declaration ready",
+    "reset": "Reset demo",
+    "resetNote": "Back to Monday 4 January, Youssef not enrolled",
+    "threeMonths": "Simulate 3 months",
+    "threeMonthsNote": "Jump to the next quarter: passport and Sofac offer",
+    "console": "CIH console",
+    "phone": "Phone",
+    "cihMobile": "CIH Mobile",
+    "scene": "Jump straight to a moment",
+    "scenePick": "Choose a scene…"
+  },
+  "passport": {
+    "title": "Income passport",
+    "scoreLabel": "Your Khlass score",
+    "band": "Band {band}",
+    "basis": "Based on {weeks} weeks of payouts verified by CIH.",
+    "why": "Why this score",
+    "reasons": {
+      "regularity": "Paid {value} weeks",
+      "tenure": "{value} months active with Glovo",
+      "level": "Average income of {value} a week",
+      "stability": "Steady income ({value}% week-to-week variation)",
+      "savings": "{value} saved",
+      "declarations": "{value} declaration paid on time",
+      "cash": "Self-reported cash, harder to verify: {value}"
+    },
+    "sources": "Where your income comes from",
+    "src": {
+      "platform": "Glovo payouts",
+      "qr": "Tips by Lana Cash QR",
+      "cash": "Cash logged by voice note"
+    },
+    "verified": "Verified",
+    "weighted": "Weighted ×0.5",
+    "owned": "This passport is yours: it follows you if you change platform.",
+    "seeOffer": "See my Sofac offer",
+    "notYet": "{weeks} more weeks of payouts before your first offer.",
+    "fine": "Demo explainable score. Final version: trained model with SHAP explanations; Sofac and CIH make every decision."
+  },
+  "advance": {
+    "title": "Sofac advance",
+    "preapproved": "Pre-approved",
+    "purpose": "Scooter repair",
+    "total": "Total to repay",
+    "repaidAs": "Repayment",
+    "byShare": "{rate} of each payout",
+    "paidTo": "Paid to",
+    "howTitle": "You repay as you work",
+    "example0": "Good day, {amount} received",
+    "example1": "Slow day, {amount} received",
+    "example2": "Day off",
+    "howBody": "No fixed instalment: a slow month means smaller repayments. If your income drops sharply, repayments pause.",
+    "accept": "Accept the offer",
+    "paidGarage": "Sofac paid {amount} to the garage",
+    "outstanding": "Left to repay",
+    "repaidSoFar": "{amount} repaid so far",
+    "lastRepayments": "Latest repayments:",
+    "fine": "Demo offer. The credit decision belongs to Sofac (CREDIZ).",
+    "partnerGarage": "Partner garage:"
+  },
+  "cih": {
+    "concept": "Concept view",
+    "hello": "Hello Youssef",
+    "account": "Khlass account",
+    "same": "The same CIH account as in Glovo, with the same balance.",
+    "transactions": "Latest transactions",
+    "tx": {
+      "sofac": "Sofac — advance repayment",
+      "portal": "Self-employed portal — Q{q} {y}",
+      "instant": "Instant transfer",
+      "debit": "Direct debit",
+      "card": "CIH card"
+    }
+  },
+  "console": {
+    "title": "Khlass risk console",
+    "pilot": "{platform} pilot, Casablanca",
+    "backToPhone": "Back to the phone",
+    "kpi": {
+      "couriers": "Pilot couriers",
+      "advances": "Advances outstanding",
+      "book": "Advance book",
+      "alerts": "Active early warning"
+    },
+    "kpiNote": "Illustrative pilot from the business case (2,000 couriers, 30% with a MAD 3,000 advance).",
+    "portfolio": "Portfolio",
+    "col": {
+      "courier": "Courier",
+      "months": "Months",
+      "weekly": "Income / wk",
+      "score": "Score",
+      "advance": "Outstanding",
+      "status": "Status"
+    },
+    "state": {
+      "ok": "Up to date",
+      "eligible": "Eligible",
+      "warning": "Paused",
+      "learning": "Short history"
+    },
+    "live": "live demo",
+    "synthetic": "Fictional couriers, synthetic data. Youssef's row follows the live demo.",
+    "scoreOf": "{name}'s score",
+    "decision": "Sofac and CIH set the limits and make every decision.",
+    "noYoussef": "Youssef hasn't turned on Khlass yet.",
+    "ewTitle": "Early warning",
+    "ewBody": "{name}: income down 44% over 3 weeks compared with the 8 before.",
+    "ewChart": "Weekly income over the last 11 weeks",
+    "ewAction": "Repayments paused automatically, adviser notified."
+  },
+  "scenes": {
+    "home": "Glovo home",
+    "onboarding": "Account opening",
+    "split": "Split",
+    "payday": "Paid tonight (MAD 312)",
+    "receipt": "Payout receipt",
+    "cash-day": "Cash day (MAD 112)",
+    "pots": "Pots and chart",
+    "declaration": "Q1 declaration",
+    "guard": "MAD 80,000 threshold",
+    "passport": "Income passport",
+    "advance": "Sofac offer",
+    "repayment": "Payout with repayment",
+    "console": "CIH risk console",
+    "cih-mobile": "CIH Mobile"
+  }
+}

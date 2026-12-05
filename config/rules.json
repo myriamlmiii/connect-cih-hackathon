@@ -1,0 +1,29 @@
+{
+  "_comment": "All money in centimes (1 MAD = 100). All rates in basis points (100 bps = 1%). Change values here, never in code.",
+  "currency": "MAD",
+  "tax": {
+    "rate_bps_by_activity": { "services": 100, "commerce": 50, "crafts": 50 },
+    "_source": "Auto-entrepreneur regime: 1% of turnover for services, 0.5% for commerce, industry and crafts."
+  },
+  "cnss": {
+    "mode": "percent",
+    "percent_bps": 200,
+    "fixed_monthly_centimes": 0,
+    "provisional": true,
+    "_note": "PLACEHOLDER until the official CNSS/AMO scale for auto-entrepreneurs is confirmed. mode: percent | fixed_monthly"
+  },
+  "threshold_80k": {
+    "per_client_annual_centimes": 8000000,
+    "withholding_rate_bps": 3000,
+    "min_history_days": 56,
+    "_note": "Finance bill 2027 may move this to MAD 100,000 and 20%. Withholding assumed at source by the client."
+  },
+  "savings": { "default_bps": 1000, "min_bps": 0, "max_bps": 3000 },
+  "advance": {
+    "repayment_bps": 800,
+    "first_limit_centimes": 300000,
+    "fee_bps": 500,
+    "min_history_weeks": 12
+  },
+  "early_warning": { "drop_bps": 4000, "recent_weeks": 3, "baseline_weeks": 8 }
+}
