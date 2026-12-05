@@ -23,6 +23,16 @@ Then open **http://localhost:3200/story**. It runs fully offline: the money rule
 | `/?mode=juror` | Phone-only page for a juror: **End shift** → notification → real app. `npm run qr` makes `docs/qr-juror.png` |
 | `/?presenter=1` | The original presenter panel with the whole app |
 
+## Deploy (Vercel)
+
+The build is plain static files in `apps/courier/out` (`vercel.json` there enables clean URLs, so `/story` works).
+
+```bash
+npx vercel login
+npx vercel deploy apps/courier/out --prod
+npm run qr -- https://<your-app>.vercel.app/?mode=juror
+```
+
 ## Deliverables
 
 - Wireframe board: [`docs/wireframes/board.png`](docs/wireframes/board.png) (every beat and phone screen in `docs/wireframes/`; regenerate with `npm run wireframes`)
