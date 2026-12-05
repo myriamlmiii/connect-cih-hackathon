@@ -17,12 +17,12 @@ export type Overlay =
   | { kind: "credit"; score: number; offer: { amount: number; rateBps: number } | null }
   | null;
 
-export function PhoneOverlay({ overlay }: { overlay: Overlay }) {
+export function PhoneOverlay({ overlay, onNotif }: { overlay: Overlay; onNotif?: () => void }) {
   if (!overlay) return null;
   return (
     <div className="absolute inset-0 z-40" data-testid="phone-overlay" data-kind={overlay.kind}>
       {overlay.kind === "black" && <Black />}
-      {overlay.kind === "lock" && <Lock notif={overlay.notif} amount={overlay.amount} />}
+      {overlay.kind === "lock" && <Lock notif={overlay.notif} amount={overlay.amount} onNotif={onNotif} />}
       {overlay.kind === "jars" && <Jars total={overlay.total} split={overlay.split} />}
       {overlay.kind === "credit" && <Credit score={overlay.score} offer={overlay.offer} />}
     </div>
@@ -45,7 +45,7 @@ function Black() {
   );
 }
 
-function Lock({ notif, amount }: { notif: boolean; amount: number }) {
+function Lock({ notif, amount, onNotif }: { notif: boolean; amount: number; onNotif?: () => void }) {
   const { t, money } = useI18n();
   return (
     <div className="flex h-full w-full flex-col items-center bg-gradient-to-b from-[#0e3f50] to-[#0b2530] px-5 pt-24 text-white">
@@ -54,7 +54,11 @@ function Lock({ notif, amount }: { notif: boolean; amount: number }) {
       <div className="mt-16 w-full">
         {notif && (
           <motion.div
-            className="flex items-center gap-3 rounded-3xl bg-white/90 p-4 text-ink shadow-xl backdrop-blur"
+            role={onNotif ? "button" : undefined}
+            tabIndex={onNotif ? 0 : undefined}
+            onClick={onNotif}
+            onKeyDown={(e) => { if (onNotif && (e.key === "Enter" || e.key === " ")) onNotif(); }}
+            className={cn("flex items-center gap-3 rounded-3xl bg-white/90 p-4 text-ink shadow-xl backdrop-blur", onNotif && "cursor-pointer")}
             initial={{ y: -30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ type: "spring", stiffness: 260, damping: 24 }}

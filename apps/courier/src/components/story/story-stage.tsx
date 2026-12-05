@@ -65,6 +65,7 @@ export function StoryStage() {
   const [weekly, setWeekly] = useState<number[]>([]);
   const [morph, setMorph] = useState(0);
   const [autoplay, setAutoplay] = useState(false);
+  const phoneLang = useRef<Locale>("ary");
   const run = useRef(0);
   const coinId = useRef(0);
   const tokenRef = useRef<string | null>(null);
@@ -98,7 +99,7 @@ export function StoryStage() {
     setCoin(null);
     setLit([]);
     setShiftEnded(false);
-    setLocale("ary");
+    setLocale(phoneLang.current);
     const b = BEATS[i];
     if (b.scene) { await enterScene(b.scene); if (dead()) return; }
 
@@ -223,6 +224,7 @@ export function StoryStage() {
       else if (k === "0") go(9);
       else if (k === "r" || k === "R") go(0);
       else if (k === "m" || k === "M") setMuted((m) => !m);
+      else if (k === "l" || k === "L") { phoneLang.current = phoneLang.current === "ary" ? "en" : "ary"; setLocale(phoneLang.current); }
       else if (k === "a" || k === "A") setDrawer((v) => !v);
       else if (k === "p" || k === "P") setNotes((v) => !v);
       else if (k === "f" || k === "F") {
