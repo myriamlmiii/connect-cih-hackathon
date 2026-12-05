@@ -1,54 +1,44 @@
-# Khlass
+# Connect
 
-**CIH owns the payout of Morocco's platform workers: paid today, compliant automatically, bankable in 3 months instead of 24.**
+**Connect is a fintech startup, powered by CIH Bank & Lana Cash.** A plugin inside the Glovo courier app pays couriers every evening for free, sorts the money (tax, CNSS, savings, spending), prepares the quarterly declaration and, after 3 months of verified payouts, unlocks a Sofac advance. Lana Cash holds the wallet and prepaid card, CIH's treasury advances each payout, Sofac lends: Connect never holds money.
 
-Prototype for the CIH Bank "Seamless Banking" hackathon (Track 2: micro-businesses, freelancers and self-employed). A Khlass tab inside the Glovo courier app opens a CIH account in two minutes; every shift Glovo confirms is paid the same evening, free, net of the customer cash the courier holds, and sorted into tax, CNSS/AMO, savings and spending. The quarterly declaration is ready with the tax already set aside, and the 80k Guard prepares for the client's withholding months in advance.
+CIH Bank "Seamless Banking" hackathon, Track 2 (micro-businesses, freelancers and self-employed). *Paid today, compliant automatically, bankable in 3 months instead of 24.*
 
-> Concept prototype — not affiliated with Glovo. Banking APIs are mocked behind one adapter.
+> Concept prototype — not affiliated with Glovo. Banking APIs are mocked behind one adapter. The code and folder names still say "Khlass" (the earlier working name): read Khlass = Connect.
 
-## Pitch demo (no server)
+## Run it (one command)
 
-The courier app runs entirely in the browser by default: an in-page port of the money rules (`apps/courier/src/lib/engine.ts`) replaces the API, so the demo is a static page.
-
-```bash
-cd apps/courier && npm run build            # static export in out/
-node scripts-package.mjs                     # out-hosted/ for hosts that reserve "_" paths
-```
-
-Screens 8–11 (income passport, Sofac advance, CIH risk console, CIH Mobile) are look-only for the pitch: the score is a transparent rules model, the console portfolio is synthetic.
-
-## Run with the real backend (hackathon build)
-
-Set `NEXT_PUBLIC_BACKEND=api` in `apps/courier/.env.local` to use the FastAPI backend below instead of the in-browser engine.
-
-Requirements: Node 20+, Python 3.11+.
+Requirements: Node 20+.
 
 ```bash
-npm run setup      # once: Python venv + dependencies, npm workspaces
-npm run dev        # API on :8000, courier app on :3000
+cd apps/courier && npm install && npm run build && cd ../.. && npm run serve
 ```
 
-Open **http://localhost:3000/?presenter=1** (the presenter panel can be toggled with the `P` key). API docs: http://localhost:8000/docs.
+Then open **http://localhost:3200/story**. It runs fully offline: the money rules run in the browser, with the same numbers every time (312, 200 → 112, Q1 turnover 21,000, score 827, MAD 3,000).
 
-Everything runs offline on one laptop: the mock CIH bank runs in-process. Restarting the API resets the demo.
+| URL | What |
+|---|---|
+| `/story` | Story Mode: 10 beats, 16:9. Keys: `→`/`Space` next · `←` back · `1`–`0` jump · `R` reset · `M` mute · `A` API drawer · `P` presenter notes · `L` phone Darija/English · `F` fullscreen |
+| `/story?autoplay=1` | All beats on a timer (about 96 s) |
+| `/?mode=juror` | Phone-only page for a juror: **End shift** → notification → real app. `npm run qr` makes `docs/qr-juror.png` |
+| `/?presenter=1` | The original presenter panel with the whole app |
 
-## Demo path (screens 1–7)
+## Deliverables
 
-1. Glovo home: today's MAD 312, banner "Soyez payé ce soir avec Khlass".
-2. Onboarding: CNIE photo, selfie, SMS code → CIH account ready → consent (law 09-08).
-3. Split: tax 1% and CNSS automatic, savings slider (10%).
-4. Get paid now: MAD 312 lands and sorts itself. Presenter "Shift with cash": earned 312, holding 200 → MAD 112.
-5. Pots + weekly chart; pots always add up to the CIH balance.
-6. Presenter "Simulate quarter end": declaration Q1 2027, turnover MAD 21,000, tax MAD 210 already set aside → confirm → pay on the official portal with the CIH card.
-7. 80k Guard: crossing projected for 1 Dec 2027, reserve being set aside.
+- Wireframe board: [`docs/wireframes/board.png`](docs/wireframes/board.png) (every beat and phone screen in `docs/wireframes/`; regenerate with `npm run wireframes`)
+- [API integration note](docs/API_INTEGRATION_NOTE.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- Backup video: [`docs/demo.webm`](docs/demo.webm) (`npm run record`)
 
-## Checks
+## Developing
 
 ```bash
-npm test           # pytest + TypeScript typecheck (also the Claude Code Stop hook)
-npm run e2e        # Playwright: full journey + Arabic RTL (npx playwright install chromium first)
+npm run setup      # once: Python venv + npm workspaces
+npm test           # pytest + typecheck (the done-gate)
+npm run e2e        # Playwright; BASE_URL=http://localhost:3200/ with the static build served
+npm run dev        # backend :8000 + courier :3000 (set NEXT_PUBLIC_BACKEND=api to use it)
 ```
 
-## Layout
+Rules for contributors are in `CLAUDE.md` (money in int centimes, rates only in `config/rules.json`, strings only in `i18n/{ary,ar,en}.json`). `SPEC.md` is the product spec, `progress.md` the build log.
 
-See `SPEC.md` (product and money rules), `CLAUDE.md` (commands and guardrails), `progress.md` (phase evidence).
+Brand assets: `scripts/make-brand.py` derives the transparent logos from `apps/courier/public/brand/connect-logo.jpg`.

@@ -2,7 +2,7 @@
   "name": "khlass",
   "private": true,
   "version": "0.1.0",
-  "description": "Khlass — CIH Bank owns the payout of Morocco's platform workers (CIH Seamless Banking hackathon prototype)",
+  "description": "Connect — a fintech startup, powered by CIH Bank & Lana Cash: daily pay, automatic tax and credit for platform couriers (CIH Seamless Banking hackathon prototype)",
   "workspaces": [
     "apps/*"
   ],
@@ -15,7 +15,9 @@
     "e2e": "playwright test",
     "openapi": "node scripts/py.mjs ../mock-cih/export_openapi.py",
     "serve": "node scripts/serve-out.mjs 3200",
-    "qr": "node scripts/make-qr.mjs"
+    "qr": "node scripts/make-qr.mjs",
+    "wireframes": "node scripts/wireframes.mjs",
+    "record": "node scripts/record.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
