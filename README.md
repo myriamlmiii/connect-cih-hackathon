@@ -51,6 +51,6 @@ npm run e2e        # Playwright; BASE_URL=http://localhost:3200/ with the static
 npm run dev        # backend :8000 + courier :3000 (set NEXT_PUBLIC_BACKEND=api to use it)
 ```
 
-Rules for contributors are in `CLAUDE.md` (money in int centimes, rates only in `config/rules.json`, strings only in `i18n/{ary,ar,en}.json`). `SPEC.md` is the product spec, `progress.md` the build log.
+See the [contributor guide](./CONTRIBUTING.md) for the project rules (money in int centimes, rates only in `config/rules.json`, strings only in `i18n/{ary,ar,en}.json`). `SPEC.md` is the product spec, `progress.md` the build log.
 
 Brand assets: `scripts/make-brand.py` derives the transparent logos from `apps/courier/public/brand/connect-logo.jpg`.

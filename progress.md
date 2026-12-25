@@ -2,7 +2,7 @@
 
 ## Phase 0 — Setup ✅ (27 Nov 2026)
 - `SPEC.md` written from the team brief; resolved defaults and open assumptions listed in sections 9–10.
-- Monorepo scaffolded; `CLAUDE.md`; `.claude/settings.json` (deny `.env*`/secrets, Stop hook → `node scripts/check.mjs`).
+- Set up the monorepo, contributor instructions, local secret exclusions and the test runner in `scripts/check.mjs`.
 - Brand assets: CIH Bank, CIH mark, Lana Cash, Sofac (transparent PNGs) in `assets/brand/`. Glovo logo: drop `glovo.svg` or `glovo.png` in `apps/courier/public/brand/` (renders as text until then).
 - Cross-platform scripts: `npm run setup | dev | test | test:api | e2e | openapi`.
 
