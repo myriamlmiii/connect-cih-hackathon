@@ -1,6 +1,6 @@
 # Khlass — prototype specification
 
-Source of truth for the build. Derived from `CLAUDE_CODE_PROMPT.md` (team brief) and the Khlass concept PDFs. Where the brief was silent, the decision is recorded here under **Resolved defaults**. Anything marked *assumption* must be confirmed before the pitch.
+Source of truth for the build. Derived from the team brief and the Khlass concept PDFs. Where the brief was silent, the decision is recorded here under **Resolved defaults**. Anything marked *assumption* must be confirmed before the pitch.
 
 ## 1. Goal and jury criteria
 
@@ -139,7 +139,7 @@ khlass/
 
 | Phase | Scope | Gate |
 | --- | --- | --- |
-| 0 | SPEC, scaffold, CLAUDE.md, settings + Stop hook | Repo runs, hook runs |
+| 0 | Specification, scaffold and contributor guide | Run the project and verify it with `npm test` |
 | 1 | Domain + tests, mock CIH + client, webhook, screens 1–7, presenter | pytest green, typecheck green, Playwright e2e of screens 1–7 |
 | 2 | Generator, scoring + SHAP reasons, passport, advance + repayment, consoles, CIH Mobile | Repayment math tests, reasons rendered, e2e 8–11 |
 | 3 | Polish, RTL check, reset, deploy (Vercel + Render), Docker | Live links work |

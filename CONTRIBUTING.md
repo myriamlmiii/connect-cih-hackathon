@@ -1,13 +1,15 @@
-# Khlass — working notes for Claude Code
+# Contributing to Connect
 
-CIH Bank "Seamless Banking" hackathon prototype (Track 2). Read `SPEC.md` first: it is the source of truth.
-Deadline: Sunday 6 Dec 2026, 12:00. Relevance beats complexity: the demo path must never break.
+Start with the [product specification](./SPEC.md). The prototype was built for the CIH Bank “Seamless Banking” hackathon, Track 2. Some internal components use the original Khlass name.
 
-## Commands (run from repo root; work on Windows, macOS, Linux)
+## Running the project
+
+Run these commands from the repository root on Windows, macOS or Linux.
+
 - First time: `npm run setup` (creates services/api/.venv, installs Python + npm deps)
 - Run everything: `npm run dev` → courier http://localhost:3000/?presenter=1 · API docs http://localhost:8000/docs
 - Backend tests: `npm run test:api`  (pytest, ~10 s)
-- Done-gate (Stop hook): `npm test` = pytest + `tsc --noEmit` for each app; exit 2 on failure
+- Run `npm test` before opening a pull request. It runs pytest and app type checks after setup. Check the output for skipped steps.
 - E2E (screens 1–7): `npx playwright install chromium` once, then `npm run e2e` (set CHROME_PATH to use a local Chrome)
 - Standalone mock CIH: `cd services/mock-cih && ../api/.venv/bin/python -m uvicorn mock_cih.app:app --port 8100`
 - Re-export mock OpenAPI: `npm run openapi`
@@ -34,4 +36,4 @@ Deadline: Sunday 6 Dec 2026, 12:00. Relevance beats complexity: the demo path mu
 - Demo clock starts Mon 4 Jan 2027; quarter-end fast-forward forces Q1 turnover to exactly MAD 21,000 (`DEMO_Q1_TURNOVER_CENTIMES`).
 - `fastapi.testclient` powers the in-process mock; its httpx deprecation warning is filtered in pytest.ini.
 - If the courier app shows a blank phone after a rebuild, an old `next-server` is still running on :3000; kill it.
-- No secrets in the repo: `.env.example` only. `.env*` is denied in `.claude/settings.json`.
+- Commit only placeholder values in `.env.example`. Keep local environment files, private keys and secret directories out of version control.
