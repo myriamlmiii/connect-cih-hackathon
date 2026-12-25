@@ -6,9 +6,9 @@ CIH Bank "Seamless Banking" hackathon, Track 2 (micro-businesses, freelancers an
 
 > Concept prototype — not affiliated with Glovo. Banking APIs are mocked behind one adapter. The code and folder names still say "Khlass" (the earlier working name): read Khlass = Connect.
 
-**Live demo:** https://connect-cih.vercel.app/story · juror mode (scan [`docs/qr-juror.png`](docs/qr-juror.png)): https://connect-cih.vercel.app/?mode=juror
+[Demo recording](docs/demo.webm) · [Screen walkthrough](docs/story-shots) · [Wireframes](docs/wireframes/board.png) · [Architecture](docs/ARCHITECTURE.md)
 
-## Run it (one command)
+## Run the demo locally
 
 Requirements: Node 20+.
 
@@ -40,7 +40,7 @@ npm run qr -- https://<your-app>.vercel.app/?mode=juror
 - Wireframe board: [`docs/wireframes/board.png`](docs/wireframes/board.png) (every beat and phone screen in `docs/wireframes/`; regenerate with `npm run wireframes`)
 - [API integration note](docs/API_INTEGRATION_NOTE.md)
 - [Architecture](docs/ARCHITECTURE.md)
-- Backup video: [`docs/demo.webm`](docs/demo.webm) (`npm run record`)
+- Demo recording: [`docs/demo.webm`](docs/demo.webm) (`npm run record`)
 
 ## Developing
 
