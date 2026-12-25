@@ -1,5 +1,9 @@
 # Connect
 
+**[Run the interactive demo ↗](https://myriamlmiii.github.io/myriamlmiii/#connect)** · [Experiment index](https://github.com/myriamlmiii/myriamlmiii/blob/main/PROJECTS.md)
+
+How much can a courier spend after a shift? The prototype uses centimes. Reserve 1% and 2% for two illustrative pots, then save a share of the remaining balance. This scenario omits debt and prior shifts. These are demo settings only.
+
 **Connect is a fintech startup, powered by CIH Bank & Lana Cash.** A plugin inside the Glovo courier app pays couriers every evening for free, sorts the money (tax, CNSS, savings, spending), prepares the quarterly declaration and, after 3 months of verified payouts, unlocks a Sofac advance. Lana Cash holds the wallet and prepaid card, CIH's treasury advances each payout, Sofac lends: Connect never holds money.
 
 CIH Bank "Seamless Banking" hackathon, Track 2 (micro-businesses, freelancers and self-employed). *Paid today, compliant automatically, bankable in 3 months instead of 24.*
