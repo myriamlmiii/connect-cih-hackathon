@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Done-gate: backend tests + front-end typecheck. Exit 2 on failure (blocks the Claude Code Stop hook).
+// Run backend tests and frontend type checks. Exit with status 2 on failure.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
